@@ -249,6 +249,29 @@
 @keyframes toolsShine{0%,55%{background-position:130% 0}85%,100%{background-position:-30% 0}}
 @media (max-width:560px){.tools .tcard{padding:16px 16px 22px}.tpanel{padding:16px}.tools .tfeat li{align-items:flex-start;flex-wrap:wrap}.tools .tfeat span{flex-basis:100%;text-align:left;padding-left:46px;margin-top:-6px}}
 @media (prefers-reduced-motion:reduce){.tools .pill-live i::after,.tools .pill-new{animation:none}.tools .tcard,.tools .tcard:hover{transform:none}}
+/* tools: STARTRADER brand layer (2026-11-30) — brand blue #0047BB on label, buttons, icons and NEW; one brand hairline on hover
+   (replaces the shared sheet's per-card coloured hover borders); micro motion: floating icons, button light sweep, icon fill on row hover */
+.tools .eyebrow{color:var(--blue,#0047BB)!important;letter-spacing:.16em}
+.tools .h2.h2-light{color:#0b1530}
+.tools .tcard,.tools .tcard:hover{border:1px solid rgba(255,255,255,.95)}
+.tools .tcard:hover{border-color:rgba(0,71,187,.28)!important;box-shadow:0 1px 0 #fff inset,0 28px 60px -30px rgba(0,40,120,.32),0 0 0 4px rgba(0,71,187,.05)}
+.tools .tcard::before{background:radial-gradient(closest-side,rgba(0,71,187,.14),rgba(0,71,187,0))}
+.tools .tpanel-hd .tcard-sub{color:#0b1530}
+.tools .pill-new{background-color:var(--blue,#0047BB);color:#fff;border-color:transparent;background-image:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%)}
+.tfi{color:var(--blue,#0047BB);background:linear-gradient(180deg,#fff,#eef3fc);border-color:rgba(0,71,187,.12);
+  animation:tfiFloat 4.2s ease-in-out infinite;transition:background .3s,color .3s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.tools li:nth-child(2) .tfi{animation-delay:-1.4s}.tools li:nth-child(3) .tfi{animation-delay:-2.8s}.tools li:nth-child(4) .tfi{animation-delay:-.7s}
+@keyframes tfiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.tools li:hover .tfi{animation:none;transform:scale(1.08);background:var(--blue,#0047BB);color:#fff;box-shadow:0 8px 18px -8px rgba(0,71,187,.6)}
+.tools .tfeat li:hover b,.tools .tchips li:hover b{color:var(--blue,#0047BB)}
+.tools .tfeat li:hover,.tools .tchips li:hover{box-shadow:0 8px 20px -12px rgba(0,40,120,.3),inset 0 0 0 1px rgba(0,71,187,.1)}
+.tools .tlink{position:relative;overflow:hidden;background:linear-gradient(180deg,#0a55d0,var(--blue,#0047BB));box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 12px 24px -12px rgba(0,71,187,.65)}
+.tools .tlink:hover{background:linear-gradient(180deg,#0348CD,#003a9c);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 16px 28px -12px rgba(0,71,187,.75)}
+.tools .tlink::before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:tlSweep 5s ease-in-out infinite;pointer-events:none}
+.tools .tcard-web .tlink::before{animation-delay:-1.6s}.tools .tcard-pro .tlink::before{animation-delay:-3.2s}
+@keyframes tlSweep{0%,62%{left:-40%}88%,100%{left:120%}}
+.tools .tlink::after{display:none!important}
+@media (prefers-reduced-motion:reduce){.tfi,.tools .tlink::before{animation:none}}
 </style>
   <style>
 /* ---------- Layout ---------- */
