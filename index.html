@@ -235,6 +235,21 @@
 .tools .ti-sats li{background:#1a1b20;border-color:rgba(255,255,255,.08);box-shadow:0 14px 30px -16px rgba(0,0,0,.9)}
 .tools .ti-sats li b{color:#fff}.tools .ti-sats li span{color:#7d8596}
 .tools .tfeat li:hover b,.tools .tchips li:hover b{color:#fff}
+
+/* tools carousel tweaks (2026-11-30): centred header + card text, no label line, frosted borderless cards */
+.tools .tools-head{align-items:center;text-align:center}
+.tools .tools-head .h2{text-align:center}
+.tc-copy{text-align:center;padding:34px 28px 0}
+.tools .tc-copy .tcard-sub{margin:0 auto}
+.tools .tcard,.tools .tcard:hover{border:0!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 45%,rgba(255,255,255,0) 70%),#050607;
+  -webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);
+  box-shadow:0 30px 60px -36px rgba(0,0,0,.9)}
+.tools .tcard:hover{box-shadow:0 40px 70px -36px rgba(0,0,0,.95)}
+.tc-go{border:0;background:rgba(255,255,255,.12)}
+/* Traders Across Global Markets: keep card label above its value; keep stat headings on one line */
+.cc-meta .ta-r{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+@media (min-width:721px){.trusted .trusted-stats.trusted-stats--words .stat-num{white-space:nowrap;font-size:clamp(20px,2vw,30px)!important}}
 </style>
   <style>
 /* ---------- Layout ---------- */
@@ -1225,7 +1240,6 @@
   <div class="tools-rail" data-tools-rail tabindex="0" aria-label="Trading tools">
         <article class="tcard tcard-copy">
           <div class="tc-copy">
-            <div class="tc-eb"><span class="pill pill-new">NEW</span></div>
             <h3>STAR Copy</h3>
             <p class="tcard-sub">Follow Strategies. Stay in Control.</p>
           </div>
@@ -1234,7 +1248,6 @@
         </article>
         <article class="tcard tcard-web">
           <div class="tc-copy">
-            <div class="tc-eb"><span class="pill pill-live"><i></i>LIVE</span><span class="tcard-tag">WEB PLATFORM</span></div>
             <h3>STAR WebTrader</h3>
             <p class="tcard-sub">Trade Directly From Your Browser</p>
           </div>
@@ -1243,7 +1256,6 @@
         </article>
         <article class="tcard tcard-pro">
           <div class="tc-copy">
-            <div class="tc-eb"></div>
             <h3>Pro-Link</h3>
             <p class="tcard-sub">PAMM Investing With STARTRADER</p>
           </div>
@@ -1252,7 +1264,6 @@
         </article>
         <article class="tcard tcard-ct">
           <div class="tc-copy">
-            <div class="tc-eb"></div>
             <h3>Copy Trade</h3>
             <p class="tcard-sub">Explore strategy providers, review their profiles and choose strategies to follow.</p>
           </div>
