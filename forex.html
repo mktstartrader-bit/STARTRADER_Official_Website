@@ -103,6 +103,22 @@
 /* forex hero v5 (titanium desk art): size by width and pin bottom-right so the block always starts past the copy column */
 @media (min-width:981px){.fx-hero-banner{top:auto!important;bottom:0!important;right:0!important;left:auto!important;width:min(72vw,1500px)!important;height:auto!important;max-height:calc(100% - var(--nav-h))!important;object-fit:contain!important;object-position:right bottom!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(180deg,transparent 0,#000 22%)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(180deg,transparent 0,#000 22%)!important;mask-composite:intersect!important}}
 @media (min-width:981px) and (max-width:1280px){.fx-hero-banner{width:68vw!important}.fx-hero .fx-hero-copy{max-width:46%}}
+
+/* market-hours cards: neutral glassmorphism (2026-11-30) — no neon top strokes, no per-card colour tints or glows; brand blue only for "open/live" state */
+.fx-hours .fx-mh-card{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025) 60%,rgba(255,255,255,.04))!important;
+  -webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);
+  border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 50px -32px rgba(0,0,0,.8)}
+.fx-hours .fx-mh-card::after{display:none!important}
+.fx-hours .fx-mh-card:hover{border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 60px -32px rgba(0,0,0,.85)}
+.fx-hours .fx-mh-ic{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#dfe6f2}
+.fx-hours .fx-mh-card:hover .fx-mh-ic{border-color:rgba(255,255,255,.22);color:#fff}
+.fx-hours .fx-mh-panel{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+.fx-hours .fx-mh-status i,.fx-hours .fx-mh-sess.is-open i,.fx-hours .fx-mh-clock-lbl::before{background:#5b9dff;box-shadow:none;animation:none}
+.fx-hours .fx-mh-sess{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.fx-hours .fx-mh-sess.is-open{background:rgba(0,71,187,.22);border-color:rgba(91,157,255,.45);color:#fff}
+.fx-hours .fx-mh-clock-lbl{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.fx-hours .fx-mh-mv{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#dfe6f2}
+.fx-hours .fx-mh-ping i{background:#5b9dff}.fx-hours .fx-mh-ping::before{border-color:#5b9dff}
 </style>
 
   <!-- Structured data -->
