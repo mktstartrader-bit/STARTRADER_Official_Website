@@ -214,18 +214,11 @@
 .tools .tlink:hover svg{transform:translateX(3px)}
 @media (max-width:560px){.tools .tcard{padding:22px}.tools .tfeat li{flex-direction:column;gap:2px}.tools .tfeat span{text-align:left}}
 
-/* tools: micro-interactions (2026-11-30) — cursor light + border catch-light, slight tilt, rows draw in on scroll.
+/* tools: micro-interactions (2026-11-30) — slight tilt, rows draw in on scroll (no hover lighting).
    Gated on .tools-fx (set by the inline script) so the cards are complete without JS or with reduced motion. */
 .tools .tcard{--mx:50%;--my:0%;--rx:0deg;--ry:0deg;--lift:0px;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .45s}
 .tools .tcard:hover{--lift:-4px;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift))}
 .tools .tcard.is-tilting{transition:transform .12s linear,border-color .35s,box-shadow .45s}
-.tools .tcard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
-  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.075),transparent 60%)}
-.tools .tcard::after{display:block!important;content:"";position:absolute;inset:-1px!important;border-radius:inherit;border:1px solid transparent;padding:0;pointer-events:none;opacity:0;transition:opacity .4s;
-  background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 65%) border-box;
-  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0) border-box;-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0) border-box;
-  height:auto;box-shadow:none}
-.tools .tcard:hover::before,.tools .tcard:hover::after{opacity:1}
 /* rows: hairlines drawn as pseudo lines so they can sweep in */
 .tools .tfeat,.tools .tchips{border-top:0;position:relative}
 .tools .tfeat::before,.tools .tchips::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.09);transform-origin:left}
@@ -254,58 +247,8 @@
 .tools .tlink{position:relative}
 .tools .tlink::after{content:"";position:absolute;left:0;right:22px;bottom:-3px;height:1px;background:rgba(255,255,255,.5);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .tools .tlink:hover::after{transform:scaleX(1)}
-@media (hover:none),(prefers-reduced-motion:reduce){.tools .tcard::before,.tools .tcard::after{display:none!important}.tools .tcard,.tools .tcard:hover{transform:none}}
+@media (hover:none),(prefers-reduced-motion:reduce){.tools .tcard,.tools .tcard:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.tools .pill-live i::after,.tools .pill-new{animation:none}}
-
-/* tools: live glass visual in every card + auto-cycling row highlight (2026-11-30). Decorative only (aria-hidden), no text or figures */
-.tviz{position:relative;margin-top:20px;height:136px;border-radius:16px;overflow:hidden;
-  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.09);transform:translate3d(var(--vx,0),var(--vy,0),0);transition:transform .6s cubic-bezier(.2,.8,.2,1),border-color .4s}
-.tcard:hover .tviz{border-color:rgba(255,255,255,.16)}
-.tviz svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
-.tv-grid line{stroke:rgba(255,255,255,.06);stroke-width:1}
-.tv-lead,.tv-follow{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.tv-lead{stroke:#fff;stroke-width:2.2;filter:drop-shadow(0 0 6px rgba(255,255,255,.45))}
-.tv-follow{stroke:rgba(255,255,255,.42);stroke-width:1.6}
-.tv-dot{fill:#fff}.tv-dot-l{filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}.tv-dot-f{fill:rgba(255,255,255,.6)}
-.tv-badge{position:absolute;top:12px;right:14px;display:flex;align-items:center;gap:14px}
-.tv-badge i{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);position:relative}
-.tv-badge i:first-child{background:#fff}
-.tv-badge i:first-child::after{content:"";position:absolute;left:17px;top:6px;width:10px;height:1.5px;background:rgba(255,255,255,.5);animation:tvLink 1.4s ease-in-out infinite}
-@keyframes tvLink{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
-.tviz-web svg{top:28px;height:calc(100% - 28px)}
-.tv-bar{position:absolute;left:0;right:0;top:0;height:28px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.07)}
-.tv-bar i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
-.tv-bar span{margin-left:10px;height:12px;flex:1;max-width:220px;border-radius:6px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
-.tv-bar span::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:translateX(-100%);animation:tvLoad 2.6s ease-in-out infinite}
-@keyframes tvLoad{60%,100%{transform:translateX(100%)}}
-.tv-candles rect{transition:height .5s cubic-bezier(.2,.8,.2,1),y .5s cubic-bezier(.2,.8,.2,1)}
-.tv-candles .up rect{fill:rgba(255,255,255,.88)}.tv-candles .dn rect{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.55);stroke-width:1}
-.tv-candles line{stroke:rgba(255,255,255,.4);stroke-width:1}
-.tv-candles g{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
-.tv-last{stroke:rgba(255,255,255,.4);stroke-width:1;stroke-dasharray:3 4;transition:y1 .5s,y2 .5s}
-.tviz-pro{display:flex;align-items:center;gap:22px;padding:0 20px}
-.tv-ring{position:relative!important;width:104px!important;height:104px!important;flex:none;animation:tvSpin 28s linear infinite}
-@keyframes tvSpin{to{transform:rotate(360deg)}}
-.tv-track{fill:none;stroke:rgba(255,255,255,.06);stroke-width:11}
-.tv-arcs circle{fill:none;stroke-width:11;transition:stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1),stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
-.tv-bars{flex:1;height:86px;display:flex;align-items:flex-end;gap:10px}
-.tv-bars i{flex:1;border-radius:6px 6px 3px 3px;height:30%;transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
-.tv-links line{stroke:rgba(255,255,255,.12);stroke-width:1}
-.tv-nodes circle{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.45);stroke-width:1.5;transition:fill .35s,stroke .35s,r .35s}
-.tv-nodes circle.on{fill:rgba(255,255,255,.9);stroke:#fff}
-.tv-nodes .hub{fill:#fff;stroke:none;filter:drop-shadow(0 0 10px rgba(255,255,255,.7))}
-.tv-pulses circle{fill:#fff;filter:drop-shadow(0 0 5px rgba(255,255,255,.9))}
-/* sliding glass highlight behind the active feature row */
-.tools .tfeat,.tools .tchips{isolation:isolate}
-.tf-ind{position:absolute;z-index:-1;left:-12px;right:-12px;top:0;height:0;border-radius:12px;pointer-events:none;opacity:0;
-  background:linear-gradient(90deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
-  transition:top .55s cubic-bezier(.2,.8,.2,1),left .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
-.tchips .tf-ind{right:auto}
-.tools .tfeat li.is-act b,.tools .tchips li.is-act b{color:#fff}
-.tools .tfeat li.is-act span{color:#dfe5f0}
-.tools .tfeat li.is-act b{transform:translateX(4px)}
-@media (max-width:560px){.tviz{height:118px}.tviz-pro{gap:14px;padding:0 14px}.tv-ring{width:88px!important;height:88px!important}}
 </style>
   <style>
 /* ---------- Layout ---------- */
@@ -1300,7 +1243,6 @@
         <h3>STAR Copy</h3>
         <p class="tcard-sub">Follow Strategies. Stay in Control.</p>
         <p class="tcard-desc">Explore STAR Masters, review their profiles and performance statistics, and automatically mirror selected strategies.</p>
-        <div class="tviz tviz-copy" aria-hidden="true"><svg viewBox="0 0 520 120" preserveAspectRatio="none"><g class="tv-grid"><line x1="0" y1="30" x2="520" y2="30"/><line x1="0" y1="60" x2="520" y2="60"/><line x1="0" y1="90" x2="520" y2="90"/></g><path class="tv-follow" d=""/><path class="tv-lead" d=""/><circle class="tv-dot tv-dot-f" r="3.5"/><circle class="tv-dot tv-dot-l" r="4.5"/></svg><span class="tv-badge"><i></i><i></i></span></div>
         <ul class="tfeat"><li><b>Minimum Deposit</b><span>USD 10</span></li><li><b>Multiple Strategies</b><span>Available</span></li><li><b>Risk Controls</b><span>Built in</span></li></ul>
         <a href="star-copy.html" class="tlink">Explore STAR Copy <svg class="ico"><use href="#i-arrow-right"/></svg></a>
       </article>
@@ -1314,7 +1256,6 @@
         <h3>STAR WebTrader</h3>
         <p class="tcard-sub">Trade Directly From Your Browser</p>
         <p class="tcard-desc">Access markets, charts and trading tools through your browser, with no software download required.</p>
-        <div class="tviz tviz-web" aria-hidden="true"><div class="tv-bar"><i></i><i></i><i></i><span></span></div><svg viewBox="0 0 520 96" preserveAspectRatio="none"><g class="tv-candles"></g><line class="tv-last" x1="0" x2="520" y1="48" y2="48"/></svg></div>
         <ul class="tfeat"><li><b>Browser-Based</b><span>No download required</span></li><li><b>Live Pricing</b><span>Access market data</span></li><li><b>Trading Tools</b><span>Charts and order management</span></li></ul>
         <a href="star-webtrader.html" class="tlink">Open WebTrader <svg class="ico"><use href="#i-arrow-right"/></svg></a>
       </article>
@@ -1324,7 +1265,6 @@
         <h3>Pro-Link</h3>
         <p class="tcard-sub">PAMM Investing With STARTRADER</p>
         <p class="tcard-desc">Explore strategy managers, review performance history and allocate funds through your investor account.</p>
-        <div class="tviz tviz-pro" aria-hidden="true"><svg class="tv-ring" viewBox="0 0 120 120"><circle class="tv-track" cx="60" cy="60" r="44"/><g class="tv-arcs"></g></svg><div class="tv-bars"><i></i><i></i><i></i><i></i><i></i></div></div>
         <ul class="tfeat"><li><b>Strategy Managers</b><span>Review available profiles</span></li><li><b>Investor Portal</b><span>Manage your allocations</span></li><li><b>Multiple Markets</b><span>Forex, metals, shares, indices and commodities</span></li></ul>
         <a href="pamm-trade.html" class="tlink">Explore Pro-Link <svg class="ico"><use href="#i-arrow-right"/></svg></a>
       </article>
@@ -1333,7 +1273,6 @@
       <article class="tcard tcard-ct" data-aos="fade-up" data-aos-delay="300">
         <h3>Copy Trade</h3>
         <p class="tcard-desc">Explore strategy providers, review their profiles and choose strategies to follow.</p>
-        <div class="tviz tviz-ct" aria-hidden="true"><svg viewBox="0 0 520 120" preserveAspectRatio="xMidYMid meet"><g class="tv-links"></g><g class="tv-pulses"></g><g class="tv-nodes"></g></svg></div>
         <ul class="tchips"><li><b>Flexible</b><span>STRATEGY SELECTION</span></li><li><b>Real-Time</b><span>MONITORING</span></li><li><b>Multiple</b><span>STRATEGIES</span></li><li><b>24/7</b><span>SUPPORT</span></li></ul>
       </article>
     </div>
@@ -1735,98 +1674,19 @@
 <script src="assets/js/vendor/aos.min.js" defer></script>
 <script src="assets/js/main.min.js?v=pb35" defer></script>
 <script>
-/* tools section: cursor light, slight tilt, rows reveal on scroll (2026-11-30) */
+/* tools section: slight tilt, rows reveal on scroll (2026-11-30) */
 (function(){var sec=document.getElementById('tools');if(!sec)return;
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
 var cards=[].slice.call(sec.querySelectorAll('.tcard'));
 if(!reduce&&'IntersectionObserver'in window){document.documentElement.classList.add('tools-fx');
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:.12});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:.25});
 cards.forEach(function(c){io.observe(c);});}
 if(reduce||!fine)return;
 cards.forEach(function(c){var raf=0;
 c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
 cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){c.classList.add('is-tilting');
-c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%');
 c.style.setProperty('--ry',((x-.5)*5).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*4).toFixed(2)+'deg');});});
 c.addEventListener('pointerleave',function(){cancelAnimationFrame(raf);c.classList.remove('is-tilting');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});});
-})();
-</script>
-<script>
-/* tools section: live glass visuals + auto-cycling row highlight (2026-11-30) */
-(function(){var sec=document.getElementById('tools');if(!sec)return;
-var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg',visible=false;
-function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
-function fit(svg){var r=svg.getBoundingClientRect();var w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));svg.setAttribute('viewBox','0 0 '+w+' '+h);return [w,h];}
-var seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
-/* STAR Copy: leader draws, follower mirrors it a beat later */
-var copy=sec.querySelector('.tviz-copy svg'),cp={};
-function copyBuild(){var wh=fit(copy),w=wh[0],h=wh[1],n=14,y=h*.62,pts=[];
-  for(var i=0;i<=n;i++){y+= (rnd()-.42)*h*.22;y=Math.max(h*.18,Math.min(h*.86,y));pts.push([i*w/n,y]);}
-  function path(o){return pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+(p[1]+o).toFixed(1);}).join(' ');}
-  var gl=copy.querySelectorAll('.tv-grid line');[.25,.5,.75].forEach(function(f,i){gl[i].setAttribute('x2',w);gl[i].setAttribute('y1',h*f);gl[i].setAttribute('y2',h*f);});
-  cp.lead=copy.querySelector('.tv-lead');cp.fol=copy.querySelector('.tv-follow');cp.lead.setAttribute('d',path(0));cp.fol.setAttribute('d',path(7));
-  cp.L=cp.lead.getTotalLength();cp.F=cp.fol.getTotalLength();cp.dl=copy.querySelector('.tv-dot-l');cp.df=copy.querySelector('.tv-dot-f');
-  [cp.lead,cp.fol].forEach(function(p){var l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=reduce?0:l;});cp.t0=performance.now();}
-function copyFrame(now,speed){var T=(now-cp.t0)*speed/5200,t=T%1.25;
-  var a=Math.min(1,t),b=Math.max(0,Math.min(1,t-.16));
-  if(T>1.25){cp.t0=now;seed=Math.floor(rnd()*1e6)+3;copyBuild();return;}
-  cp.lead.style.strokeDashoffset=cp.L*(1-a);cp.fol.style.strokeDashoffset=cp.F*(1-b);
-  var pl=cp.lead.getPointAtLength(cp.L*a),pf=cp.fol.getPointAtLength(cp.F*b);
-  cp.dl.setAttribute('cx',pl.x);cp.dl.setAttribute('cy',pl.y);cp.df.setAttribute('cx',pf.x);cp.df.setAttribute('cy',pf.y);
-  var fade=t>1.05?1-(t-1.05)/.2:1;copy.style.opacity=fade;}
-/* WebTrader: candles tick in */
-var web=sec.querySelector('.tviz-web svg'),wb={c:[],p:50};
-function webBuild(){var wh=fit(web);wb.w=wh[0];wb.h=wh[1];wb.n=Math.max(12,Math.floor(wb.w/18));wb.c=[];wb.p=50;for(var i=0;i<wb.n;i++)wb.c.push(nextC());webDraw();}
-function nextC(){var o=wb.p,c=Math.max(8,Math.min(92,o+(rnd()-.47)*14));wb.p=c;return {o:o,c:c,h:Math.max(o,c)+1+rnd()*5,l:Math.min(o,c)-1-rnd()*5};}
-function Y(v){return wb.h-10-((v-wb.lo)/Math.max(8,wb.hi-wb.lo))*(wb.h-20);}
-function webDraw(){var g=web.querySelector('.tv-candles');g.innerHTML='';var cw=wb.w/wb.n;wb.lo=Math.min.apply(null,wb.c.map(function(k){return k.l;}));wb.hi=Math.max.apply(null,wb.c.map(function(k){return k.h;}));
-  wb.c.forEach(function(k,i){var up=k.c>=k.o,gg=el('g',{'class':up?'up':'dn'},g),x=i*cw+cw*.5;
-    el('line',{x1:x,x2:x,y1:Y(k.h),y2:Y(k.l)},gg);
-    var top=Y(Math.max(k.o,k.c)),bh=Math.max(2,Math.abs(Y(k.o)-Y(k.c)));
-    var r=el('rect',{x:x-cw*.3,width:cw*.6,y:top,height:bh,rx:1.5},gg);
-    if(i===wb.n-1&&!reduce){r.setAttribute('height',0);r.setAttribute('y',Y(k.o));requestAnimationFrame(function(){requestAnimationFrame(function(){r.setAttribute('height',bh);r.setAttribute('y',top);});});}});
-  var ln=web.querySelector('.tv-last'),yy=Y(wb.c[wb.n-1].c);ln.setAttribute('x2',wb.w);ln.setAttribute('y1',yy);ln.setAttribute('y2',yy);}
-function webTick(){wb.c.shift();wb.c.push(nextC());webDraw();}
-/* Pro-Link: allocations rebalance */
-var pro=sec.querySelector('.tviz-pro'),arcs=[],bars=[].slice.call(pro.querySelectorAll('.tv-bars i')),SH=[.95,.72,.52,.34,.2];
-(function(){var g=pro.querySelector('.tv-arcs');for(var i=0;i<5;i++){arcs.push(el('circle',{cx:60,cy:60,r:44,transform:'rotate(-90 60 60)',stroke:'rgba(255,255,255,'+SH[i]+')'},g));bars[i].style.background='rgba(255,255,255,'+SH[i]+')';}})();
-function proSet(){var C=2*Math.PI*44,ws=[0,0,0,0,0].map(function(){return .25+rnd();}),sum=ws.reduce(function(a,b){return a+b;}),acc=0,gap=3;
-  ws.forEach(function(v,i){var len=C*v/sum;arcs[i].style.strokeDasharray=Math.max(0,len-gap)+' '+(C-len+gap);arcs[i].style.strokeDashoffset=-acc;acc+=len;bars[i].style.height=(22+70*v/Math.max.apply(null,ws))+'%';});}
-/* Copy Trade: provider sends pulses to followers */
-var ct=sec.querySelector('.tviz-ct svg'),cn={};
-function ctBuild(){var wh=fit(ct),w=wh[0],h=wh[1];var L=ct.querySelector('.tv-links'),N=ct.querySelector('.tv-nodes');L.innerHTML='';N.innerHTML='';ct.querySelector('.tv-pulses').innerHTML='';
-  cn.hub=[w*.5,h*.5];cn.f=[];var pos=[[.14,.24],[.12,.72],[.3,.5],[.7,.5],[.88,.26],[.86,.74],[.34,.14],[.66,.86]];
-  pos.forEach(function(p){var x=p[0]*w,y=p[1]*h;el('line',{x1:cn.hub[0],y1:cn.hub[1],x2:x,y2:y},L);cn.f.push({x:x,y:y,n:el('circle',{cx:x,cy:y,r:6},N)});});
-  el('circle',{cx:cn.hub[0],cy:cn.hub[1],r:10,'class':'hub'},N);cn.p=[];}
-function ctFire(){var f=cn.f[Math.floor(rnd()*cn.f.length)];cn.p.push({f:f,t:performance.now(),e:el('circle',{r:2.6,cx:cn.hub[0],cy:cn.hub[1]},ct.querySelector('.tv-pulses'))});}
-function ctFrame(now,speed){cn.p=cn.p.filter(function(p){var t=(now-p.t)*speed/900;if(t>=1){p.e.remove();p.f.n.classList.add('on');setTimeout(function(){p.f.n.classList.remove('on');},650);return false;}
-  var k=t*t*(3-2*t);p.e.setAttribute('cx',cn.hub[0]+(p.f.x-cn.hub[0])*k);p.e.setAttribute('cy',cn.hub[1]+(p.f.y-cn.hub[1])*k);return true;});}
-/* sliding highlight through feature rows */
-var lists=[].slice.call(sec.querySelectorAll('.tfeat,.tchips')).map(function(ul){var ind=document.createElement('span');ind.className='tf-ind';ind.setAttribute('aria-hidden','true');ul.appendChild(ind);
-  var items=[].slice.call(ul.querySelectorAll('li')),o={ul:ul,ind:ind,items:items,i:-1,hold:false};
-  items.forEach(function(li,k){li.addEventListener('pointerenter',function(){o.hold=true;act(o,k);});});
-  ul.addEventListener('pointerleave',function(){o.hold=false;});return o;});
-function act(o,k){o.i=k;o.items.forEach(function(li,j){li.classList.toggle('is-act',j===k);});var li=o.items[k];
-  var chip=o.ul.classList.contains('tchips');o.ind.style.opacity=1;o.ind.style.top=li.offsetTop+'px';o.ind.style.height=li.offsetHeight+'px';
-  if(chip){o.ind.style.left=(li.offsetLeft-(k%2?8:12))+'px';o.ind.style.width=(li.offsetWidth+(k%2?20:12))+'px';}}
-function cycle(){if(!visible)return;lists.forEach(function(o){if(!o.hold)act(o,(o.i+1)%o.items.length);});}
-/* card hover: visuals speed up and drift with the cursor */
-var speed={};[].slice.call(sec.querySelectorAll('.tcard')).forEach(function(c,i){speed[i]=1;var v=c.querySelector('.tviz');
-  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();if(v){v.style.setProperty('--vx',(((e.clientX-r.left)/r.width-.5)*10).toFixed(1)+'px');v.style.setProperty('--vy',(((e.clientY-r.top)/r.height-.5)*6).toFixed(1)+'px');}});
-  c.addEventListener('pointerenter',function(){c.dataset.fast=1;});
-  c.addEventListener('pointerleave',function(){delete c.dataset.fast;if(v){v.style.setProperty('--vx','0px');v.style.setProperty('--vy','0px');}});});
-function fast(cls){var c=sec.querySelector('.'+cls);return c&&c.dataset.fast?1.8:1;}
-function build(){copyBuild();webBuild();ctBuild();}
-build();proSet();
-if(reduce){lists.forEach(function(o){act(o,0);});return;}
-var last=0;function loop(now){if(visible){copyFrame(now,fast('tcard-copy'));ctFrame(now,fast('tcard-ct'));}requestAnimationFrame(loop);}requestAnimationFrame(loop);
-var tw=0,tp=0,tc=0,tr=0;setInterval(function(){if(!visible)return;var now=performance.now();
-  if(now-tw>(fast('tcard-web')>1?520:1000)){tw=now;webTick();}
-  if(now-tp>(fast('tcard-pro')>1?1600:3000)){tp=now;proSet();}
-  if(now-tc>(fast('tcard-ct')>1?260:520)){tc=now;ctFire();}
-  if(now-tr>2200){tr=now;cycle();}},100);
-new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:.05}).observe(sec);
-var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){build();lists.forEach(function(o){if(o.i>-1)act(o,o.i);});},200);});
 })();
 </script>
 </body>
