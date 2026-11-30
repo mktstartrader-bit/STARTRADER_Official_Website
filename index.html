@@ -183,181 +183,76 @@
 @media (max-width:720px){.trusted .trusted-stats.trusted-stats--words li{flex:1 0 100%}}
 .trusted-stats--words .stat-cap{max-width:30ch;margin-inline:auto;text-transform:none;letter-spacing:0;line-height:1.5}
 
-/* tools: bento "product diagram" cards (2026-11-30, from the shared sample) in STARTRADER brand —
-   light grey section, white cards, an illustration area built from each card's own rows, title + description + link below. Content unchanged. */
-.tools{background:#f3f4f7!important;color:#101623}
-.tools .head .eyebrow{display:inline-flex;align-items:center;padding:7px 16px;border-radius:999px;background:#fff;border:1px solid rgba(0,71,187,.22);color:var(--blue,#0047BB)!important;
-  font-size:12px;letter-spacing:.14em;box-shadow:0 1px 0 #fff inset,0 4px 12px -6px rgba(0,40,120,.2)}
-.tools .h2.h2-light{color:#0b1530}
-.tools .tools-grid{display:grid;gap:20px;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-areas:none}
-.tools .tools-grid .tcard{grid-area:auto}
-.tools .tools-grid .tcard-copy{grid-column:span 5}.tools .tools-grid .tcard-web{grid-column:span 7}.tools .tools-grid .tcard-pro{grid-column:span 7}.tools .tools-grid .tcard-ct{grid-column:span 5}
-.tools .tcard{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:0;border-radius:18px;background:#fff;border:1px solid #e5e8ee;
-  box-shadow:0 1px 2px rgba(16,22,35,.04),0 10px 30px -22px rgba(16,22,35,.18);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .4s;transform:none}
+/* tools: editorial cards with real product imagery (2026-11-30) — dark section, asymmetric grid (wide cards split image/text,
+   narrow cards image over text), index numbers, spec-sheet rows, STARTRADER blue only on links and NEW. No generated diagrams. */
+.tools{background:#07080b!important;color:#fff}
+.tools .tools-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;text-align:left;margin-bottom:44px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.08)}
+.tools .tools-head .eyebrow{order:2;margin:0 0 8px;background:none;border:0;padding:0;box-shadow:none;color:#6f7786!important;font-size:12px;letter-spacing:.18em}
+.tools .tools-head .h2{order:1;margin:0;text-align:left;color:#fff;max-width:14ch;font-size:clamp(34px,4.2vw,56px);line-height:1.02;letter-spacing:-.035em}
+.tools .tools-grid{display:grid;gap:18px;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-areas:none}
+.tools .tools-grid .tcard-copy,.tools .tools-grid .tcard-ct{grid-area:auto / span 5}.tools .tools-grid .tcard-web,.tools .tools-grid .tcard-pro{grid-area:auto / span 7}
+.tools .tcard{position:relative;display:flex;flex-direction:column;overflow:hidden;padding:0;border-radius:22px;background:#0e1015;border:1px solid rgba(255,255,255,.07);
+  box-shadow:none;transform:none;transition:border-color .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .tools .tcard::before,.tools .tcard::after{display:none!important}
-.tools .tcard:hover{transform:translateY(-4px);border-color:rgba(0,71,187,.28)!important;box-shadow:0 1px 2px rgba(16,22,35,.04),0 24px 50px -26px rgba(0,40,120,.3)}
-/* illustration area */
-.ti{position:relative;height:300px;margin:10px 10px 0;border-radius:12px;overflow:hidden;
-  background-color:#fafbfc;background-image:radial-gradient(rgba(16,22,35,.12) 1px,transparent 1.2px);background-size:18px 18px}
-.ti::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 60% at 50% 40%,rgba(250,251,252,0),#fafbfc 85%)}
-.ti > *{position:absolute;z-index:1}
-.ti-lines{left:0;top:0;width:100%;height:100%;z-index:0}
-.ti-flow{fill:none;stroke:rgba(0,71,187,.45);stroke-width:1.4;stroke-dasharray:4 6;vector-effect:non-scaling-stroke;animation:tiFlow 1.6s linear infinite}
-@keyframes tiFlow{to{stroke-dashoffset:-20}}
-.ti-node{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:#2b3a58;border:1px solid #e3e7ee;box-shadow:0 6px 16px -8px rgba(16,22,35,.25)}
-.ti-node svg{width:18px;height:18px}
-.ti-hub{background:linear-gradient(180deg,#0a55d0,var(--blue,#0047BB));border:0;width:56px;height:56px;box-shadow:0 10px 24px -8px rgba(0,71,187,.6)}
-.ti-hub img{width:20px;height:auto}
-.ti-hub::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(0,71,187,.35);animation:tiRing 2.6s cubic-bezier(.2,.8,.2,1) infinite}
-@keyframes tiRing{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.5);opacity:0}}
-.ti-hub{position:absolute}
-/* STAR Copy */
-.ti-copy .ti-lines{height:120px}
-.ti-copy .ti-hub{left:50%;top:16px;transform:translateX(-50%)}
-.ti-copy .ti-node-l{left:calc(25% - 22px);top:22px;animation:tiBob 4s ease-in-out infinite}
-.ti-copy .ti-node-r{left:calc(75% - 22px);top:22px;animation:tiBob 4s ease-in-out -2s infinite}
-@keyframes tiBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.ti-newtag{left:50%;top:84px;transform:translateX(-50%)}
-.ti-panel{background:#fff;border:1px solid #e5e8ee;border-radius:14px;box-shadow:0 14px 34px -18px rgba(16,22,35,.28)}
-.ti-copy .ti-panel{left:8%;right:8%;top:122px;padding:14px 14px 12px}
-.ti .tcard-sub{margin:0 0 10px;max-width:none;font-size:12.5px;font-weight:600;color:#101623;letter-spacing:0}
-.ti-checks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;border:0}
-.ti-checks li{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:#f4f6fa;border:1px solid #e8ecf2;font-size:12.5px;flex-direction:row}
-.ti-checks li b{font-weight:600;color:#1d2a45;font-size:12.5px}
-.ti-checks li span{color:#6b7891;font-size:12.5px}
-.ti-checks li span::before{content:"\00b7";margin-right:6px;color:#a6b0c2}
-.ti-chk{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--blue,#0047BB);flex:none}
-.ti-chk svg{width:12px;height:12px}
-.ti-chk path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:0}
-/* WebTrader */
-.ti-web .ti-win{left:7%;right:7%;top:20px;bottom:-14px;padding:14px 16px}
-.ti-win-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid #eef1f5}
-.ti-win-hd .tcard-sub{margin:0}
-.tools .tcard-top{display:flex;align-items:center;gap:8px;margin:0}
-.tools .pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px;background:#fff;color:#1d2a45;border:1px solid #e3e7ee}
-.tools .pill-new{background:var(--blue,#0047BB);color:#fff;border-color:transparent;position:relative;overflow:hidden}
-.tools .pill-new::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:tlSweep 4.5s ease-in-out infinite}
-.tools .pill-live i{width:7px;height:7px;border-radius:50%;background:#10b981;position:relative;animation:none;box-shadow:none}
-.tools .pill-live i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(16,185,129,.55);animation:tiRing 2.2s cubic-bezier(.2,.8,.2,1) infinite}
-.tools .tcard-tag{font-size:10px;font-weight:600;letter-spacing:.12em;color:#8a96ab}
-.ti-chart{position:relative!important;display:block;width:100%;height:58px;overflow:visible}
-.ti-line{fill:none;stroke:var(--blue,#0047BB);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.ti-ping{position:absolute;right:13px;top:58px;width:9px;height:9px;border-radius:50%;background:var(--blue,#0047BB);box-shadow:0 0 0 3px #fff}
-.ti-ping::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(0,71,187,.5);animation:tiRing 1.8s cubic-bezier(.2,.8,.2,1) infinite}
-.ti-rows{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;border:0}
-.ti-rows li{display:flex;flex-direction:row;align-items:center;gap:10px;padding:7px 2px;border-top:1px solid #eef1f5;text-align:left}
-.ti-rows li b{flex:none;font-size:13px;font-weight:600;color:#1d2a45;white-space:nowrap}
-.ti-rows li span{flex:1;min-width:0;text-align:right;font-size:12px;color:#6b7891}
-.tfi{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#eef3fc;color:var(--blue,#0047BB);transition:background .3s,color .3s,transform .3s}
-.tfi svg{width:14px;height:14px}
-.tools li:hover .tfi{background:var(--blue,#0047BB);color:#fff;transform:scale(1.06)}
-/* Pro-Link */
-.ti-pro{background-color:#fafbfc;background-image:repeating-linear-gradient(135deg,rgba(16,22,35,.06) 0 1px,transparent 1px 12px)}
-.ti-orbit{left:6%;top:50%;width:150px;height:150px;transform:translateY(-50%)}
-.ti-orbit .ti-hub{left:47px;top:47px}
-.ti-orbit .ti-sm{width:40px;height:40px;position:absolute}
-.ti-o1{left:0;top:10px;animation:tiBob 4.4s ease-in-out infinite}
-.ti-o2{right:0;top:20px;animation:tiBob 4.4s ease-in-out -2.2s infinite}
-.ti-table{left:calc(5% + 160px);right:5%;top:22px;padding:14px 16px 6px}
-.ti-table .tcard-sub{padding-bottom:10px;margin-bottom:0;border-bottom:1px solid #eef1f5}
-.ti-table .ti-rows{margin-top:0}
-.ti-table .ti-rows li:first-child{border-top:0}
-.ti-box{width:18px;height:18px;border-radius:5px}
-.ti-table .ti-rows li span{flex:1}
-.ti-table .ti-rows li .ti-box{margin-left:6px}
-/* Copy Trade */
-.ti-ct .ti-hub-lg{left:50%;top:50%;width:58px;height:58px;transform:translate(-50%,-50%)}
-.ti-sats{list-style:none;margin:0;padding:0;left:0;top:0;width:100%;height:100%;border:0;display:block}
-.ti-sats li{position:absolute;display:flex;flex-direction:row;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:12px;background:#fff;border:1px solid #e5e8ee;box-shadow:0 10px 24px -14px rgba(16,22,35,.3);animation:tiBob 4.6s ease-in-out infinite;text-align:left}
-.ti-sats li b{display:block;font-size:14px;font-weight:700;color:#0b1530;line-height:1.1}
-.ti-sats li span{display:block;font-size:9.5px;font-weight:600;letter-spacing:.12em;color:#7b879c;margin-top:2px}
-.ti-sats li > i + b{margin-right:0}
-.ti-sats li{flex-wrap:wrap;width:35%;max-width:none}
-.ti-sats li b,.ti-sats li span{flex-basis:calc(100% - 36px);margin-left:0}
-.ti-sats li .tfi{grid-row:span 2}
-.ti-sats li:nth-child(1){left:4%;top:16%}
-.ti-sats li:nth-child(2){right:4%;top:16%;animation-delay:-1.1s}
-.ti-sats li:nth-child(3){left:4%;bottom:14%;animation-delay:-2.3s}
-.ti-sats li:nth-child(4){right:4%;bottom:14%;animation-delay:-3.4s}
-/* text body */
-.tbody{padding:20px 24px 24px;text-align:left}
-.tools .tcard h3{margin:0 0 8px;font-size:19px;font-weight:600;letter-spacing:-.015em;color:#0b1530}
-.tools .tcard .tcard-desc{margin:0;font-size:14px;line-height:1.65;color:#6b7891}
-.tools .tlink{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:0;font-size:14px;font-weight:600;color:var(--blue,#0047BB)!important;background:none;box-shadow:none}
+.tools .tcard:hover{border-color:rgba(255,255,255,.16)!important;box-shadow:none;transform:translateY(-3px)}
+/* image */
+.tmedia{position:relative;margin:0;height:280px;overflow:hidden;background:#03060e}
+.tmedia img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 60%;transform:scale(1.02);transition:transform 1.1s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(.95)}
+.tools .tcard:hover .tmedia img{transform:scale(1.06);filter:saturate(1.05)}
+.tmedia::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,rgba(14,16,21,0),#0e1015);pointer-events:none}
+/* wide cards: side by side, image alternates sides */
+.tools .tcard-web,.tools .tcard-pro{flex-direction:row;align-items:stretch}
+.tools .tcard-web .tmedia,.tools .tcard-pro .tmedia{flex:0 0 46%;height:auto;min-height:100%}
+.tools .tcard-web .tmedia{order:2}
+.tools .tcard-web .tmedia img{object-fit:contain;object-position:60% 100%;transform-origin:60% 100%}
+.tools .tcard-web .tmedia{flex-basis:50%;background:#000}
+.tools .tcard-web .tmedia::after{inset:0 auto 0 0;width:40%;height:auto;background:linear-gradient(90deg,#0e1015,rgba(14,16,21,0))}
+.tools .tcard-pro .tmedia::after{inset:0 0 0 auto;width:40%;height:auto;background:linear-gradient(270deg,#0e1015,rgba(14,16,21,0))}
+.tools .tcard-web .tbody,.tools .tcard-pro .tbody{flex:1;min-width:0;padding:30px 30px 30px}
+/* text */
+.tbody{display:flex;flex-direction:column;padding:4px 28px 28px;text-align:left}
+.tmeta{display:flex;align-items:center;gap:10px;margin-bottom:16px;min-height:24px}
+.tnum{font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#5c6473;letter-spacing:.06em;margin-right:4px}
+.tools .tcard-top{display:none}
+.tools .pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.1em;padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.06);color:#d4d8e0;border:1px solid rgba(255,255,255,.08);box-shadow:none}
+.tools .pill-new{background:var(--blue,#0047BB);color:#fff;border-color:transparent}
+.tools .pill-new::after{display:none}
+.tools .pill-live i{width:6px;height:6px;border-radius:50%;background:#10b981;position:relative;animation:none;box-shadow:none}
+.tools .pill-live i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(16,185,129,.5);animation:toolsPing 2.4s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes toolsPing{0%{transform:scale(.5);opacity:.9}80%,100%{transform:scale(1.6);opacity:0}}
+.tools .tcard-tag{font-size:10px;font-weight:600;letter-spacing:.14em;color:#5c6473}
+.tlead{margin:0 0 6px}
+.tools .tlead h3{display:inline;margin:0;font-size:19px;font-weight:600;letter-spacing:-.015em;color:#fff;line-height:1.5}
+.tools .tlead .tcard-desc{display:inline;margin:0;font-size:17px;line-height:1.5;color:#7f8796;letter-spacing:-.005em}
+.tools .tbody > .tcard-sub{margin:10px 0 0;max-width:none;font-size:13px;font-style:italic;color:#9aa2b0}
+/* spec rows */
+.tools .tspec{list-style:none;margin:22px 0 0;padding:0;display:block;border:0;border-top:1px solid rgba(255,255,255,.08)}
+.tools .tspec li{display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;margin:0;border:0;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;background:none;box-shadow:none;transform:none;text-align:left}
+.tools .tspec li b{font-size:14px;font-weight:500;color:#e6e9ef;white-space:nowrap;transform:none!important;transition:color .3s}
+.tools .tspec li span{font-size:13.5px;color:#7f8796;text-align:right;transition:color .3s}
+.tools .tspec li:hover b{color:#fff}.tools .tspec li:hover span{color:#c3c9d4}
+.tools .tchips.tspec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.tools .tchips.tspec li{flex-direction:column;align-items:flex-start;gap:2px}
+.tools .tchips.tspec li b{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.tools .tchips.tspec li span{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-align:left;color:#6f7786}
+.tools .tlink{display:inline-flex;align-items:center;gap:8px;width:max-content;margin-top:22px;padding:0;font-size:14.5px;font-weight:600;color:#5b9dff!important;background:none;box-shadow:none}
 .tools .tlink::before,.tools .tlink::after{display:none!important}
 .tools .tlink svg{width:14px;height:14px;transition:transform .3s}
 .tools .tlink:hover svg{transform:translateX(4px)}
-/* reveal on scroll (JS adds .tools-fx on <html> and .is-in on each card) */
-.tools-fx .tools .ti-checks li,.tools-fx .tools .ti-rows li,.tools-fx .tools .ti-sats li{opacity:0;translate:0 8px;transition:opacity .5s ease,translate .5s cubic-bezier(.2,.8,.2,1)}
-.tools-fx .tools .tcard.is-in .ti-checks li,.tools-fx .tools .tcard.is-in .ti-rows li,.tools-fx .tools .tcard.is-in .ti-sats li{opacity:1;translate:0 0}
-.tools-fx .tools .tcard.is-in li:nth-child(2){transition-delay:.12s}.tools-fx .tools .tcard.is-in li:nth-child(3){transition-delay:.24s}.tools-fx .tools .tcard.is-in li:nth-child(4){transition-delay:.36s}
-.tools-fx .tools .ti-chk path{stroke-dashoffset:14;transition:stroke-dashoffset .5s ease .35s}
-.tools-fx .tools .tcard.is-in .ti-chk path{stroke-dashoffset:0}
-.tools-fx .tools .tcard.is-in li:nth-child(2) .ti-chk path{transition-delay:.5s}.tools-fx .tools .tcard.is-in li:nth-child(3) .ti-chk path{transition-delay:.65s}
-.tools-fx .tools .ti-line{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1) .2s}
-.tools-fx .tools .tcard.is-in .ti-line{stroke-dashoffset:0}
-.tools-fx .tools .ti-area{opacity:0;transition:opacity 1s ease .9s}.tools-fx .tools .tcard.is-in .ti-area{opacity:1}
-@keyframes tlSweep{0%,62%{left:-60%}88%,100%{left:130%}}
-@media (max-width:900px){.tools .tools-grid{grid-template-columns:1fr}.tools .tools-grid .tcard{grid-column:auto!important}}
-@media (max-width:560px){
-  .ti{height:auto;padding:16px 14px 18px;display:flex;flex-direction:column;gap:12px}
-  .ti > .ti-panel,.ti > .ti-sats{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:auto}
-  .ti-copy{padding-top:118px}
-  .ti-orbit,.ti-ct .ti-lines,.ti-ct .ti-hub-lg{display:none}
-  .ti-rows li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;column-gap:10px;row-gap:1px;align-items:center}
-  .ti-rows li .tfi{grid-row:1/3}
-  .ti-rows li b{grid-column:2;white-space:normal}
-  .ti-rows li span{grid-column:2;grid-row:2;text-align:left;padding:0;margin:0;font-size:12px}
-  .ti-rows li .ti-box{grid-column:3;grid-row:1/3;margin:0}
-  .ti-sats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;height:auto}
-  .ti-sats li{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto}
+/* reveal (JS sets .tools-fx and .is-in) */
+.tools-fx .tools .tspec li{opacity:0;translate:0 6px;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.8,.2,1)}
+.tools-fx .tools .tcard.is-in .tspec li{opacity:1;translate:0 0}
+.tools-fx .tools .tcard.is-in .tspec li:nth-child(2){transition-delay:.08s}.tools-fx .tools .tcard.is-in .tspec li:nth-child(3){transition-delay:.16s}.tools-fx .tools .tcard.is-in .tspec li:nth-child(4){transition-delay:.24s}
+@media (max-width:980px){
+  .tools .tools-head{flex-direction:column;align-items:flex-start}.tools .tools-head .eyebrow{order:0}
+  .tools .tools-grid{grid-template-columns:1fr}.tools .tools-grid .tcard{grid-area:auto!important}
+  .tools .tcard-web,.tools .tcard-pro{flex-direction:column}
+  .tools .tcard-web .tmedia,.tools .tcard-pro .tmedia{order:0;flex:none;height:280px;min-height:0}
+  .tools .tcard-web .tmedia::after,.tools .tcard-pro .tmedia::after{inset:auto 0 0 0;width:auto;height:45%;background:linear-gradient(180deg,rgba(14,16,21,0),#0e1015)}
+  .tools .tcard-web .tbody,.tools .tcard-pro .tbody{padding:4px 24px 26px}
 }
-@media (prefers-reduced-motion:reduce){.ti-flow,.ti-hub::after,.ti-ping::after,.tools .pill-live i::after,.tools .pill-new::after,.ti-sats li,.ti-node{animation:none!important}}
-/* tools: DARK variant (2026-11-30, from the second sample) — near-black section, charcoal cards with inset dark screens,
-   "Bold title. grey description" text, STARTRADER blue for hubs, checks, chart, flowing lines and links. Layered over the bento rules above. */
-.tools{background:#08090c!important;color:#fff}
-.tools .head .eyebrow{background:none;border:0;box-shadow:none;padding:0;color:#7d8596!important;letter-spacing:.14em}
-.tools .h2.h2-light{color:#fff}
-.tools .tcard{background:#141519;border:1px solid rgba(255,255,255,.07);border-radius:24px;box-shadow:none}
-.tools .tcard:hover{border-color:rgba(47,123,255,.45)!important;box-shadow:0 0 0 1px rgba(47,123,255,.15),0 30px 60px -30px rgba(0,71,187,.45)}
-/* text: top row above the screen, bottom row below; title runs into the description */
-.tools .tcard-copy .tbody,.tools .tcard-web .tbody{order:-1;padding:24px 26px 18px}
-.tools .tcard-pro .tbody,.tools .tcard-ct .tbody{padding:22px 26px 26px}
-.tools .tcard h3{display:inline;margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em;color:#fff}
-.tools .tcard h3::after{content:" "}
-.tools .tcard .tcard-desc{display:inline;font-size:16px;line-height:1.55;color:#8b909b}
-.tools .tlink{display:flex;width:max-content;margin-top:12px;color:#4d8dff!important}
-/* the inset screen */
-.tools .ti{margin:0 12px;border-radius:16px;border:1px solid rgba(255,255,255,.06);background-color:#0c0d10;
-  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:18px 18px}
-.tools .tcard-copy .ti,.tools .tcard-web .ti{margin:0 12px 12px}
-.tools .tcard-pro .ti,.tools .tcard-ct .ti{margin:12px 12px 0}
-.tools .ti::after{background:radial-gradient(75% 65% at 50% 45%,rgba(12,13,16,0),#0c0d10 88%)}
-.tools .ti-pro{background-color:#0c0d10;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 12px)}
-.tools .ti-flow{stroke:rgba(47,123,255,.65)}
-.tools .ti-node{background:#1c1d22;color:#c9ced8;border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 20px -10px rgba(0,0,0,.8)}
-.tools .ti-hub{background:linear-gradient(180deg,#2f7bff,#0047BB);border:0;box-shadow:0 0 0 6px rgba(47,123,255,.12),0 12px 30px -8px rgba(0,71,187,.8)}
-.tools .ti-hub::after{border-color:rgba(47,123,255,.5)}
-.tools .ti-panel{background:#18191e;border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 40px -20px rgba(0,0,0,.9)}
-.tools .ti .tcard-sub{color:#fff}
-.tools .ti-checks li{background:#22242a;border-color:rgba(255,255,255,.07)}
-.tools .ti-checks li b{color:#e9ecf2}.tools .ti-checks li span{color:#8b909b}.tools .ti-checks li span::before{color:#555b66}
-.tools .ti-chk{background:#2f7bff}
-.tools .ti-win-hd,.tools .ti-rows li,.tools .ti-table .tcard-sub{border-color:rgba(255,255,255,.07)}
-.tools .ti-win{background:#141519}
-.tools .ti-win-hd::before{content:"";flex:none;width:44px;height:10px;margin-right:4px;background:radial-gradient(circle at 5px 5px,#ff5f57 4px,transparent 4.5px),radial-gradient(circle at 22px 5px,#febc2e 4px,transparent 4.5px),radial-gradient(circle at 39px 5px,#28c840 4px,transparent 4.5px)}
-.tools .ti-win-hd .tcard-sub{flex:1}
-.tools .pill{background:#22242a;color:#e9ecf2;border-color:rgba(255,255,255,.08)}
-.tools .pill-new{background:#2f7bff;color:#fff}
-.tools .tcard-tag{color:#6f7787}
-.tools .ti-line{stroke:#2f7bff;filter:drop-shadow(0 0 6px rgba(47,123,255,.6))}
-.tools .ti-area{fill:url(#tiArea)}
-.tools #tiArea stop{stop-color:#2f7bff}
-.tools .ti-ping{background:#2f7bff;box-shadow:0 0 0 3px #141519}
-.tools .ti-rows li b{color:#e9ecf2}.tools .ti-rows li span{color:#8b909b}
-.tools .ti-rows li{background:none;border:0;border-top:1px solid rgba(255,255,255,.07);border-radius:0;padding:9px 2px}
-.tools .ti-table .ti-rows li:first-child{border-top:0}
-@media (max-width:560px){.tools .ti-win-hd{flex-wrap:wrap;row-gap:8px}.tools .ti-win-hd .tcard-sub{flex-basis:100%;order:3}.tools .ti-win-hd .tcard-top{margin-left:auto}.tools .ti-ping{display:none}}
+@media (max-width:560px){.tbody{padding:4px 20px 24px}.tools .tspec li{flex-wrap:wrap;row-gap:2px}.tools .tspec li span{text-align:left;flex-basis:100%}.tools .tchips.tspec li span{flex-basis:auto}}
+@media (prefers-reduced-motion:reduce){.tools .pill-live i::after{animation:none}.tmedia img{transition:none}}
 .tools .tfi{background:#22242a;color:#6ea2ff}
 .tools li:hover .tfi{background:#2f7bff;color:#fff}
 .tools .ti-box{background:#2f7bff}
@@ -1346,78 +1241,51 @@
 <!-- ============ TOOLS (dark) ============ -->
 <section class="section tools" id="tools" aria-labelledby="tools-title">
   <div class="container">
-    <div class="head center">
+    <div class="head tools-head">
       <span class="eyebrow eyebrow-blue" data-aos="fade-up">TOOLS</span>
       <h2 class="h2 h2-light" id="tools-title" data-aos="fade-up">Trade with more flexibility</h2>
     </div>
 
     <div class="tools-grid">
-      <!-- STAR Copy -->
       <article class="tcard tcard-copy" data-aos="fade-up">
-        <div class="ti ti-copy">
-          <svg class="ti-lines" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="ti-flow" d="M200 44 C150 44 130 44 100 44"/><path class="ti-flow" d="M200 44 C250 44 270 44 300 44"/><path class="ti-flow" d="M200 66 L200 120"/></svg>
-          <span class="ti-node ti-node-l" aria-hidden="true"><svg><use href="#i-user"/></svg></span>
-          <span class="ti-node ti-hub" aria-hidden="true"><img src="assets/img/logo-mark.svg" alt="" width="22" height="28"></span>
-          <span class="ti-node ti-node-r" aria-hidden="true"><svg><use href="#i-user"/></svg></span>
-          <div class="ti-newtag"><span class="pill pill-new">NEW</span></div>
-          <div class="ti-panel">
+        <figure class="tmedia"><img src="assets/img/star-copy-hero-banner-v2-stack.webp" alt="STAR Copy: the STARTRADER star mirrored in glass" width="1000" height="958" loading="lazy" decoding="async"></figure>
+        <div class="tbody">
+          <div class="tmeta"><span class="tnum" aria-hidden="true">01</span><span class="pill pill-new">NEW</span></div>
+          <div class="tlead"><h3>STAR Copy</h3> <p class="tcard-desc">Explore STAR Masters, review their profiles and performance statistics, and automatically mirror selected strategies.</p></div>
             <p class="tcard-sub">Follow Strategies. Stay in Control.</p>
-            <ul class="tfeat ti-checks"><li><i class="ti-chk" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.6"/></svg></i><b>Minimum Deposit</b><span>USD 10</span></li><li><i class="ti-chk" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.6"/></svg></i><b>Multiple Strategies</b><span>Available</span></li><li><i class="ti-chk" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.6"/></svg></i><b>Risk Controls</b><span>Built in</span></li></ul>
-          </div>
-        </div>
-        <div class="tbody">
-          <h3>STAR Copy</h3>
-          <p class="tcard-desc">Explore STAR Masters, review their profiles and performance statistics, and automatically mirror selected strategies.</p>
-          <a href="star-copy.html" class="tlink">Explore STAR Copy <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+          <ul class="tfeat tspec"><li><b>Minimum Deposit</b><span>USD 10</span></li><li><b>Multiple Strategies</b><span>Available</span></li><li><b>Risk Controls</b><span>Built in</span></li></ul>
+            <a href="star-copy.html" class="tlink">Explore STAR Copy <svg class="ico"><use href="#i-arrow-right"/></svg></a>
         </div>
       </article>
 
-      <!-- STAR WebTrader -->
       <article class="tcard tcard-web" data-aos="fade-up" data-aos-delay="100">
-        <div class="ti ti-web">
-          <div class="ti-panel ti-win">
-            <div class="ti-win-hd"><p class="tcard-sub">Trade Directly From Your Browser</p>
-              <div class="tcard-top"><span class="pill pill-live"><i></i>LIVE</span><span class="tcard-tag">WEB PLATFORM</span></div></div>
-            <svg class="ti-chart" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tiArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0047BB" stop-opacity=".16"/><stop offset="1" stop-color="#0047BB" stop-opacity="0"/></linearGradient></defs>
-              <path class="ti-area" d="M0 66 L40 66 L70 50 L105 54 L140 36 L175 40 L210 22 L245 26 L300 10 L300 80 L0 80Z" fill="url(#tiArea)"/>
-              <path class="ti-line" d="M0 66 L40 66 L70 50 L105 54 L140 36 L175 40 L210 22 L245 26 L300 10"/></svg>
-            <span class="ti-ping" aria-hidden="true"></span>
-            <ul class="tfeat ti-rows"><li><i class="tfi" aria-hidden="true"><svg><use href="#i-window"/></svg></i><b>Browser-Based</b><span>No download required</span></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-chart"/></svg></i><b>Live Pricing</b><span>Access market data</span></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-gear"/></svg></i><b>Trading Tools</b><span>Charts and order management</span></li></ul>
-          </div>
-        </div>
+        <figure class="tmedia"><img src="assets/img/webtraderScreenShot.webp" alt="STAR WebTrader open on a tablet, held in two hands" width="760" height="833" loading="lazy" decoding="async"></figure>
         <div class="tbody">
-          <h3>STAR WebTrader</h3>
-          <p class="tcard-desc">Access markets, charts and trading tools through your browser, with no software download required.</p>
-          <a href="star-webtrader.html" class="tlink">Open WebTrader <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+          <div class="tmeta"><span class="tnum" aria-hidden="true">02</span><span class="pill pill-live"><i></i>LIVE</span><span class="tcard-tag">WEB PLATFORM</span></div>
+          <div class="tlead"><h3>STAR WebTrader</h3> <p class="tcard-desc">Access markets, charts and trading tools through your browser, with no software download required.</p></div>
+            <p class="tcard-sub">Trade Directly From Your Browser</p>
+          <ul class="tfeat tspec"><li><b>Browser-Based</b><span>No download required</span></li><li><b>Live Pricing</b><span>Access market data</span></li><li><b>Trading Tools</b><span>Charts and order management</span></li></ul>
+            <a href="star-webtrader.html" class="tlink">Open WebTrader <svg class="ico"><use href="#i-arrow-right"/></svg></a>
         </div>
       </article>
 
-      <!-- Pro-Link -->
       <article class="tcard tcard-pro" data-aos="fade-up" data-aos-delay="200">
-        <div class="ti ti-pro">
-          <div class="ti-orbit" aria-hidden="true"><span class="ti-node ti-sm ti-o1"><svg><use href="#i-pie"/></svg></span><span class="ti-node ti-hub"><img src="assets/img/logo-mark.svg" alt="" width="22" height="28"></span><span class="ti-node ti-sm ti-o2"><svg><use href="#i-chart"/></svg></span></div>
-          <div class="ti-panel ti-table">
-            <p class="tcard-sub">PAMM Investing With STARTRADER</p>
-            <ul class="tfeat ti-rows"><li><i class="tfi" aria-hidden="true"><svg><use href="#i-user"/></svg></i><b>Strategy Managers</b><span>Review available profiles</span><i class="ti-chk ti-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.6"/></svg></i></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-monitor"/></svg></i><b>Investor Portal</b><span>Manage your allocations</span><i class="ti-chk ti-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.6"/></svg></i></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-globe"/></svg></i><b>Multiple Markets</b><span>Forex, metals, shares, indices and commodities</span><i class="ti-chk ti-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8.4l2.6 2.6L12 5.6"/></svg></i></li></ul>
-          </div>
-        </div>
+        <figure class="tmedia"><img src="assets/img/money-manager-hero-banner-v2-stack.webp" alt="Pro-Link: an allocation ring with one segment lifted out" width="1000" height="935" loading="lazy" decoding="async"></figure>
         <div class="tbody">
-          <h3>Pro-Link</h3>
-          <p class="tcard-desc">Explore strategy managers, review performance history and allocate funds through your investor account.</p>
-          <a href="pamm-trade.html" class="tlink">Explore Pro-Link <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+          <div class="tmeta"><span class="tnum" aria-hidden="true">03</span></div>
+          <div class="tlead"><h3>Pro-Link</h3> <p class="tcard-desc">Explore strategy managers, review performance history and allocate funds through your investor account.</p></div>
+            <p class="tcard-sub">PAMM Investing With STARTRADER</p>
+          <ul class="tfeat tspec"><li><b>Strategy Managers</b><span>Review available profiles</span></li><li><b>Investor Portal</b><span>Manage your allocations</span></li><li><b>Multiple Markets</b><span>Forex, metals, shares, indices and commodities</span></li></ul>
+            <a href="pamm-trade.html" class="tlink">Explore Pro-Link <svg class="ico"><use href="#i-arrow-right"/></svg></a>
         </div>
       </article>
 
-      <!-- Copy Trade -->
       <article class="tcard tcard-ct" data-aos="fade-up" data-aos-delay="300">
-        <div class="ti ti-ct">
-          <svg class="ti-lines" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true"><path class="ti-flow" d="M200 120 L95 62"/><path class="ti-flow" d="M200 120 L305 62"/><path class="ti-flow" d="M200 120 L95 182"/><path class="ti-flow" d="M200 120 L305 182"/></svg>
-          <span class="ti-node ti-hub ti-hub-lg" aria-hidden="true"><img src="assets/img/logo-mark.svg" alt="" width="22" height="28"></span>
-          <ul class="tchips ti-sats"><li><i class="tfi" aria-hidden="true"><svg><use href="#i-swap"/></svg></i><b>Flexible</b><span>STRATEGY SELECTION</span></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-clock"/></svg></i><b>Real-Time</b><span>MONITORING</span></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-copy"/></svg></i><b>Multiple</b><span>STRATEGIES</span></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-headset"/></svg></i><b>24/7</b><span>SUPPORT</span></li></ul>
-        </div>
+        <figure class="tmedia"><img src="assets/img/copy-trade-hero-banner-portrait-v1-stack.webp" alt="Copy Trade: one trade mirrored on a second slab" width="1200" height="1034" loading="lazy" decoding="async"></figure>
         <div class="tbody">
-          <h3>Copy Trade</h3>
-          <p class="tcard-desc">Explore strategy providers, review their profiles and choose strategies to follow.</p>
+          <div class="tmeta"><span class="tnum" aria-hidden="true">04</span></div>
+          <div class="tlead"><h3>Copy Trade</h3> <p class="tcard-desc">Explore strategy providers, review their profiles and choose strategies to follow.</p></div>
+          <ul class="tchips tspec"><li><b>Flexible</b><span>STRATEGY SELECTION</span></li><li><b>Real-Time</b><span>MONITORING</span></li><li><b>Multiple</b><span>STRATEGIES</span></li><li><b>24/7</b><span>SUPPORT</span></li></ul>
         </div>
       </article>
     </div>
