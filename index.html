@@ -313,6 +313,57 @@
   .ti-sats li{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto}
 }
 @media (prefers-reduced-motion:reduce){.ti-flow,.ti-hub::after,.ti-ping::after,.tools .pill-live i::after,.tools .pill-new::after,.ti-sats li,.ti-node{animation:none!important}}
+/* tools: DARK variant (2026-11-30, from the second sample) — near-black section, charcoal cards with inset dark screens,
+   "Bold title. grey description" text, STARTRADER blue for hubs, checks, chart, flowing lines and links. Layered over the bento rules above. */
+.tools{background:#08090c!important;color:#fff}
+.tools .head .eyebrow{background:none;border:0;box-shadow:none;padding:0;color:#7d8596!important;letter-spacing:.14em}
+.tools .h2.h2-light{color:#fff}
+.tools .tcard{background:#141519;border:1px solid rgba(255,255,255,.07);border-radius:24px;box-shadow:none}
+.tools .tcard:hover{border-color:rgba(47,123,255,.45)!important;box-shadow:0 0 0 1px rgba(47,123,255,.15),0 30px 60px -30px rgba(0,71,187,.45)}
+/* text: top row above the screen, bottom row below; title runs into the description */
+.tools .tcard-copy .tbody,.tools .tcard-web .tbody{order:-1;padding:24px 26px 18px}
+.tools .tcard-pro .tbody,.tools .tcard-ct .tbody{padding:22px 26px 26px}
+.tools .tcard h3{display:inline;margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em;color:#fff}
+.tools .tcard h3::after{content:" "}
+.tools .tcard .tcard-desc{display:inline;font-size:16px;line-height:1.55;color:#8b909b}
+.tools .tlink{display:flex;width:max-content;margin-top:12px;color:#4d8dff!important}
+/* the inset screen */
+.tools .ti{margin:0 12px;border-radius:16px;border:1px solid rgba(255,255,255,.06);background-color:#0c0d10;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:18px 18px}
+.tools .tcard-copy .ti,.tools .tcard-web .ti{margin:0 12px 12px}
+.tools .tcard-pro .ti,.tools .tcard-ct .ti{margin:12px 12px 0}
+.tools .ti::after{background:radial-gradient(75% 65% at 50% 45%,rgba(12,13,16,0),#0c0d10 88%)}
+.tools .ti-pro{background-color:#0c0d10;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 12px)}
+.tools .ti-flow{stroke:rgba(47,123,255,.65)}
+.tools .ti-node{background:#1c1d22;color:#c9ced8;border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 20px -10px rgba(0,0,0,.8)}
+.tools .ti-hub{background:linear-gradient(180deg,#2f7bff,#0047BB);border:0;box-shadow:0 0 0 6px rgba(47,123,255,.12),0 12px 30px -8px rgba(0,71,187,.8)}
+.tools .ti-hub::after{border-color:rgba(47,123,255,.5)}
+.tools .ti-panel{background:#18191e;border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 40px -20px rgba(0,0,0,.9)}
+.tools .ti .tcard-sub{color:#fff}
+.tools .ti-checks li{background:#22242a;border-color:rgba(255,255,255,.07)}
+.tools .ti-checks li b{color:#e9ecf2}.tools .ti-checks li span{color:#8b909b}.tools .ti-checks li span::before{color:#555b66}
+.tools .ti-chk{background:#2f7bff}
+.tools .ti-win-hd,.tools .ti-rows li,.tools .ti-table .tcard-sub{border-color:rgba(255,255,255,.07)}
+.tools .ti-win{background:#141519}
+.tools .ti-win-hd::before{content:"";flex:none;width:44px;height:10px;margin-right:4px;background:radial-gradient(circle at 5px 5px,#ff5f57 4px,transparent 4.5px),radial-gradient(circle at 22px 5px,#febc2e 4px,transparent 4.5px),radial-gradient(circle at 39px 5px,#28c840 4px,transparent 4.5px)}
+.tools .ti-win-hd .tcard-sub{flex:1}
+.tools .pill{background:#22242a;color:#e9ecf2;border-color:rgba(255,255,255,.08)}
+.tools .pill-new{background:#2f7bff;color:#fff}
+.tools .tcard-tag{color:#6f7787}
+.tools .ti-line{stroke:#2f7bff;filter:drop-shadow(0 0 6px rgba(47,123,255,.6))}
+.tools .ti-area{fill:url(#tiArea)}
+.tools #tiArea stop{stop-color:#2f7bff}
+.tools .ti-ping{background:#2f7bff;box-shadow:0 0 0 3px #141519}
+.tools .ti-rows li b{color:#e9ecf2}.tools .ti-rows li span{color:#8b909b}
+.tools .ti-rows li{background:none;border:0;border-top:1px solid rgba(255,255,255,.07);border-radius:0;padding:9px 2px}
+.tools .ti-table .ti-rows li:first-child{border-top:0}
+@media (max-width:560px){.tools .ti-win-hd{flex-wrap:wrap;row-gap:8px}.tools .ti-win-hd .tcard-sub{flex-basis:100%;order:3}.tools .ti-win-hd .tcard-top{margin-left:auto}.tools .ti-ping{display:none}}
+.tools .tfi{background:#22242a;color:#6ea2ff}
+.tools li:hover .tfi{background:#2f7bff;color:#fff}
+.tools .ti-box{background:#2f7bff}
+.tools .ti-sats li{background:#1a1b20;border-color:rgba(255,255,255,.08);box-shadow:0 14px 30px -16px rgba(0,0,0,.9)}
+.tools .ti-sats li b{color:#fff}.tools .ti-sats li span{color:#7d8596}
+.tools .tfeat li:hover b,.tools .tchips li:hover b{color:#fff}
 </style>
   <style>
 /* ---------- Layout ---------- */
