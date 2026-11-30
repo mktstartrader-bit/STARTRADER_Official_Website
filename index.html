@@ -281,9 +281,13 @@
   border:1px solid rgba(255,255,255,.13)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 24px 50px -30px rgba(0,0,0,.85)}
 .trusted .country-card:hover{border-color:rgba(255,255,255,.24)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 30px 60px -30px rgba(0,0,0,.9)}
 .trusted .cc-foot{background:rgba(255,255,255,.02)}
-/* partner cards: soft brand-blue light from the right fading left (2026-11-30) */
-.partner-card .partner-shade::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(270deg,rgba(0,71,187,.42) 0%,rgba(0,71,187,.18) 35%,rgba(0,71,187,0) 70%);mix-blend-mode:screen}
+/* partner cards (2026-11-30): blue light is the card background; cut-out art sits ON TOP of it, both objects the same height */
+.partner-card{background:linear-gradient(270deg,rgba(0,71,187,.55) 0%,rgba(0,71,187,.2) 38%,rgba(0,71,187,0) 70%),#0b0e14!important}
+.partner-shade{display:none!important}
+.partner-art,.partner-card--pccme .partner-art{inset:auto 7% 0 auto!important;width:auto!important;height:90%!important;object-fit:contain!important;object-position:50% 100%!important;transform-origin:50% 100%!important;z-index:0}
+@media (max-width:640px){.partner-card{background:linear-gradient(180deg,rgba(0,71,187,.5) 0%,rgba(0,71,187,.15) 40%,rgba(0,71,187,0) 62%),#0b0e14!important}
+  .partner-art,.partner-card--pccme .partner-art{inset:20px auto auto 50%!important;height:52%!important;transform:translateX(-50%)!important}
+  .partner-card:hover .partner-art{transform:translateX(-50%)!important}}
 </style>
   <style>
 /* ---------- Layout ---------- */
@@ -1499,7 +1503,7 @@
     </div>
     <div class="partner-cards">
       <a href="sponsorship/nba.html" class="partner-card partner-card--nba" style="--art-x:62%;--art-mx:92%" data-aos="fade-up">
-        <img class="partner-art" src="assets/img/partner-nba-card-v2.webp" alt="A titanium basketball with royal-blue glass seams on a titanium pedestal" width="1600" height="1195" loading="lazy" decoding="async">
+        <img class="partner-art" src="assets/img/partner-nba-card-v3.webp" alt="A titanium basketball with royal-blue glass seams on a titanium pedestal" width="573" height="900" loading="lazy" decoding="async">
         <div class="partner-shade" aria-hidden="true"></div>
         <div class="partner-body">
           <div class="partner-tags"><span>NBA</span><span>Official Partner</span></div>
@@ -1508,7 +1512,7 @@
         </div>
       </a>
       <a href="sponsorship/pccme.html" class="partner-card partner-card--pccme" style="--art-x:88%;--art-mx:96%" data-aos="fade-up" data-aos-delay="100">
-        <img class="partner-art" src="assets/img/partner-pccme-card-v2.webp" alt="A titanium racing helmet with a royal-blue glass visor on a titanium pedestal" width="1600" height="1195" loading="lazy" decoding="async">
+        <img class="partner-art" src="assets/img/partner-pccme-card-v3.webp" alt="A titanium racing helmet with a royal-blue glass visor on a titanium pedestal" width="564" height="900" loading="lazy" decoding="async">
         <div class="partner-shade" aria-hidden="true"></div>
         <div class="partner-body">
           <div class="partner-tags"><span>PCCME</span><span>Official Partner</span></div>
