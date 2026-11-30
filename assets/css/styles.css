@@ -6290,3 +6290,21 @@ h3.fx-more-desc{font-weight:400;letter-spacing:normal;line-height:1.5}
 
 /* header with three partner logos (NBA, EIEV Pulse, PCCME): tighten spacing so the menu never runs into the language picker */
 @media (min-width:1281px){.nav{gap:22px}.nav-brandwrap{gap:12px}.header-partners{gap:11px}.nav-menu .nav-link{padding-inline:9px}.nav-right{gap:14px}}
+/* fx-mh cards (all pages): neutral glassmorphism (2026-11-30) — no neon top strokes, no per-card colour tints or glows; brand blue only for "open/live" state */
+.fx-mh-card{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025) 60%,rgba(255,255,255,.04))!important;
+  -webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);
+  border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 50px -32px rgba(0,0,0,.8)}
+.fx-mh-card::after{display:none!important}
+.fx-mh-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 60px -32px rgba(0,0,0,.85)}
+.fx-mh-ic{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#dfe6f2}
+.fx-mh-card:hover .fx-mh-ic{border-color:rgba(255,255,255,.22);color:#fff}
+.fx-mh-ic{width:auto;height:auto;background:none;border:0;border-radius:0;margin-bottom:18px;justify-content:start}
+.fx-mh-ic svg{width:32px;height:32px}
+.fx-mh-mv{background:none;border:0;width:auto;height:auto}.fx-mh-mv svg{width:22px;height:22px}
+.fx-mh-panel{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+.fx-mh-status i,.fx-mh-sess.is-open i,.fx-mh-clock-lbl::before{background:#5b9dff;box-shadow:none;animation:none}
+.fx-mh-sess{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.fx-mh-sess.is-open{background:rgba(0,71,187,.22);border-color:rgba(91,157,255,.45);color:#fff}
+.fx-mh-clock-lbl{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.fx-mh-mv{color:#dfe6f2}
+.fx-mh-ping i{background:#5b9dff}.fx-mh-ping::before{border-color:#5b9dff}
