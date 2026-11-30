@@ -213,6 +213,49 @@
 .tools .tlink svg{transition:transform .3s var(--ease)}
 .tools .tlink:hover svg{transform:translateX(3px)}
 @media (max-width:560px){.tools .tcard{padding:22px}.tools .tfeat li{flex-direction:column;gap:2px}.tools .tfeat span{text-align:left}}
+
+/* tools: micro-interactions (2026-11-30) — cursor light + border catch-light, slight tilt, rows draw in on scroll.
+   Gated on .tools-fx (set by the inline script) so the cards are complete without JS or with reduced motion. */
+.tools .tcard{--mx:50%;--my:0%;--rx:0deg;--ry:0deg;--lift:0px;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .45s}
+.tools .tcard:hover{--lift:-4px;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift))}
+.tools .tcard.is-tilting{transition:transform .12s linear,border-color .35s,box-shadow .45s}
+.tools .tcard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.075),transparent 60%)}
+.tools .tcard::after{display:block!important;content:"";position:absolute;inset:-1px!important;border-radius:inherit;border:1px solid transparent;padding:0;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 65%) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0) border-box;-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0) border-box;
+  height:auto;box-shadow:none}
+.tools .tcard:hover::before,.tools .tcard:hover::after{opacity:1}
+/* rows: hairlines drawn as pseudo lines so they can sweep in */
+.tools .tfeat,.tools .tchips{border-top:0;position:relative}
+.tools .tfeat::before,.tools .tchips::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.09);transform-origin:left}
+.tools .tfeat li,.tools .tchips li{position:relative;border-bottom:0}
+.tools .tfeat li::after,.tools .tchips li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.09);transform-origin:left}
+.tools .tfeat b,.tools .tfeat span,.tools .tchips b,.tools .tchips span{transition:transform .35s cubic-bezier(.2,.8,.2,1),color .3s}
+.tools .tfeat li:hover b{transform:translateX(4px)}
+.tools .tfeat li:hover span{color:#dfe5f0}
+.tools .tchips li:hover b{transform:translateY(-2px);color:#fff}
+.tools .tchips li:hover span{color:#c3cbdb}
+/* scroll reveal (JS on only) */
+.tools-fx .tools .tfeat::before,.tools-fx .tools .tchips::before,.tools-fx .tools .tfeat li::after,.tools-fx .tools .tchips li::after{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.tools-fx .tools .tfeat li,.tools-fx .tools .tchips li{opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.tools-fx .tools .tcard.is-in .tfeat::before,.tools-fx .tools .tcard.is-in .tchips::before,.tools-fx .tools .tcard.is-in li::after{transform:scaleX(1)}
+.tools-fx .tools .tcard.is-in li{opacity:1;transform:none}
+.tools-fx .tools .tcard.is-in li:nth-child(1),.tools-fx .tools .tcard.is-in li:nth-child(1)::after{transition-delay:.12s}
+.tools-fx .tools .tcard.is-in li:nth-child(2),.tools-fx .tools .tcard.is-in li:nth-child(2)::after{transition-delay:.22s}
+.tools-fx .tools .tcard.is-in li:nth-child(3),.tools-fx .tools .tcard.is-in li:nth-child(3)::after{transition-delay:.32s}
+.tools-fx .tools .tcard.is-in li:nth-child(4),.tools-fx .tools .tcard.is-in li:nth-child(4)::after{transition-delay:.42s}
+/* badges: soft live pulse, slow shimmer on NEW */
+.tools .pill-live i{position:relative}
+.tools .pill-live i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(52,217,155,.6);animation:toolsPing 2.4s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes toolsPing{0%{transform:scale(.5);opacity:.9}80%,100%{transform:scale(1.6);opacity:0}}
+.tools .pill-new{background-image:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);background-size:250% 100%;background-repeat:no-repeat;animation:toolsShine 4.5s ease-in-out infinite}
+@keyframes toolsShine{0%,55%{background-position:130% 0}85%,100%{background-position:-30% 0}}
+.tools .tlink{position:relative}
+.tools .tlink::after{content:"";position:absolute;left:0;right:22px;bottom:-3px;height:1px;background:rgba(255,255,255,.5);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.tools .tlink:hover::after{transform:scaleX(1)}
+@media (hover:none),(prefers-reduced-motion:reduce){.tools .tcard::before,.tools .tcard::after{display:none!important}.tools .tcard,.tools .tcard:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.tools .pill-live i::after,.tools .pill-new{animation:none}}
 </style>
   <style>
 /* ---------- Layout ---------- */
@@ -1637,5 +1680,22 @@
 <script src="assets/js/vendor/swiper-bundle.min.js" defer></script>
 <script src="assets/js/vendor/aos.min.js" defer></script>
 <script src="assets/js/main.min.js?v=pb35" defer></script>
+<script>
+/* tools section: cursor light, slight tilt, rows reveal on scroll (2026-11-30) */
+(function(){var sec=document.getElementById('tools');if(!sec)return;
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+var cards=[].slice.call(sec.querySelectorAll('.tcard'));
+if(!reduce&&'IntersectionObserver'in window){document.documentElement.classList.add('tools-fx');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:.25});
+cards.forEach(function(c){io.observe(c);});}
+if(reduce||!fine)return;
+cards.forEach(function(c){var raf=0;
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){c.classList.add('is-tilting');
+c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%');
+c.style.setProperty('--ry',((x-.5)*5).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*4).toFixed(2)+'deg');});});
+c.addEventListener('pointerleave',function(){cancelAnimationFrame(raf);c.classList.remove('is-tilting');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});});
+})();
+</script>
 </body>
 </html>
