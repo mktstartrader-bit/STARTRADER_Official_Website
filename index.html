@@ -262,6 +262,14 @@
 .tools .tcard:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(47,123,255,.3),0 40px 70px -34px rgba(0,40,120,.55)}
 .tc-img{mix-blend-mode:screen}
 .tc-go{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* tools carousel: transparent cut-out art sits on top of the blue glow, no blend or fade (2026-11-30) */
+.tools .tc-img{mix-blend-mode:normal!important;-webkit-mask-image:none!important;mask-image:none!important;object-fit:contain}
+/* Traders stats: three equal columns, dividers centred between them */
+.trusted .trusted-stats.trusted-stats--words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1120px;gap:0}
+.trusted .trusted-stats.trusted-stats--words li{min-width:0;padding-inline:28px}
+@media (min-width:721px){.trusted .trusted-stats.trusted-stats--words .stat-num{font-size:clamp(20px,1.9vw,28px)!important}}
+@media (max-width:720px){.trusted .trusted-stats.trusted-stats--words{grid-template-columns:1fr}}
 </style>
   <style>
 /* ---------- Layout ---------- */
@@ -1255,7 +1263,7 @@
             <h3>STAR Copy</h3>
             <p class="tcard-sub">Follow Strategies. Stay in Control.</p>
           </div>
-          <img class="tc-img" src="assets/img/tools-star-copy-v3.webp" alt="A royal-blue glass star with a frosted glass copy behind it on a titanium pedestal" width="900" height="1117" loading="lazy" decoding="async">
+          <img class="tc-img" src="assets/img/tools-star-copy-v4.webp" alt="A royal-blue glass star with a frosted glass copy behind it on a titanium pedestal" width="900" height="1117" loading="lazy" decoding="async">
           <a class="tc-go" href="star-copy.html" aria-label="Explore STAR Copy"><svg aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
         </article>
         <article class="tcard tcard-web">
@@ -1263,7 +1271,7 @@
             <h3>STAR WebTrader</h3>
             <p class="tcard-sub">Trade Directly From Your Browser</p>
           </div>
-          <img class="tc-img" src="assets/img/tools-webtrader-v3.webp" alt="A titanium browser window with a royal-blue glass chart on a titanium pedestal" width="900" height="1117" loading="lazy" decoding="async">
+          <img class="tc-img" src="assets/img/tools-webtrader-v4.webp" alt="A titanium browser window with a royal-blue glass chart on a titanium pedestal" width="900" height="1117" loading="lazy" decoding="async">
           <a class="tc-go" href="star-webtrader.html" aria-label="Open WebTrader"><svg aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
         </article>
         <article class="tcard tcard-pro">
@@ -1271,7 +1279,7 @@
             <h3>Pro-Link</h3>
             <p class="tcard-sub">PAMM Investing With STARTRADER</p>
           </div>
-          <img class="tc-img" src="assets/img/tools-pro-link-v3.webp" alt="Three titanium coin stacks with a royal-blue glass coin on a titanium pedestal" width="900" height="1117" loading="lazy" decoding="async">
+          <img class="tc-img" src="assets/img/tools-pro-link-v4.webp" alt="Three titanium coin stacks with a royal-blue glass coin on a titanium pedestal" width="900" height="1117" loading="lazy" decoding="async">
           <a class="tc-go" href="pamm-trade.html" aria-label="Explore Pro-Link"><svg aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
         </article>
         <article class="tcard tcard-ct">
@@ -1279,7 +1287,7 @@
             <h3>Copy Trade</h3>
             <p class="tcard-sub">Explore strategy providers, review their profiles and choose strategies to follow.</p>
           </div>
-          <img class="tc-img" src="assets/img/tools-copy-trade-v3.webp" alt="A royal-blue glass sphere with glass signal rings on a titanium pedestal" width="900" height="1117" loading="lazy" decoding="async">
+          <img class="tc-img" src="assets/img/tools-copy-trade-v4.webp" alt="A royal-blue glass sphere with glass signal rings on a titanium pedestal" width="900" height="1117" loading="lazy" decoding="async">
           <a class="tc-go" href="copy-trade.html" aria-label="Explore Copy Trade"><svg aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
         </article>
   </div>
