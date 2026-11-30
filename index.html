@@ -183,74 +183,52 @@
 @media (max-width:720px){.trusted .trusted-stats.trusted-stats--words li{flex:1 0 100%}}
 .trusted-stats--words .stat-cap{max-width:30ch;margin-inline:auto;text-transform:none;letter-spacing:0;line-height:1.5}
 
-/* tools: tilted widget cards (2026-11-30, from the shared sample) in dark + STARTRADER brand — a small UI widget resting on a
-   stacked card, a brand-blue speech bubble carrying the link, big centred title + grey description below. Content unchanged. */
-.tools{background:#07080b!important;color:#fff}
-.tools .head .eyebrow{color:#6f7786!important;letter-spacing:.18em}
-.tools .h2.h2-light{color:#fff}
-.tools .tools-grid{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:none}
-.tools .tools-grid .tcard{grid-area:auto!important}
-.tools .tcard{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;padding:56px 44px 52px;border-radius:30px;
-  background:#121419;border:1px solid rgba(255,255,255,.06);box-shadow:none;transform:none;transition:border-color .4s}
+/* tools: Apple-style product carousel (2026-11-30, from the shared sample) — one-colour dark frosted-glass cards, label + heading + subline,
+   a product image (Higgsfield Nano Banana) bleeding off the bottom, round arrow link, prev/next controls */
+.tools{background:#07080b!important;color:#fff;overflow:hidden}
+.tools .tools-head{display:flex;flex-direction:column;align-items:flex-start;text-align:left;margin-bottom:34px}
+.tools .tools-head .eyebrow{color:#6f7786!important;letter-spacing:.18em;margin-bottom:10px}
+.tools .tools-head .h2{color:#fff;text-align:left;margin:0}
+.tools-rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;
+  padding:6px max(16px,calc((100vw - 1152px)/2)) 24px;scroll-padding-inline:max(16px,calc((100vw - 1152px)/2))}
+.tools-rail::-webkit-scrollbar{display:none}
+.tools-rail:focus-visible{outline:2px solid rgba(47,123,255,.6);outline-offset:4px}
+.tools .tcard{position:relative;flex:0 0 clamp(290px,31vw,400px);height:clamp(480px,44vw,560px);scroll-snap-align:start;overflow:hidden;display:block;padding:0;border-radius:28px;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025)),#121722;border:1px solid rgba(255,255,255,.09);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 60px -36px rgba(0,0,0,.9);transform:none;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .4s}
 .tools .tcard::before,.tools .tcard::after{display:none!important}
-.tools .tcard:hover{border-color:rgba(255,255,255,.12)!important;box-shadow:none;transform:none}
-/* stage: widget + stacked card + bubble */
-.tw-stage{position:relative;width:min(100%,370px);margin:0 auto 64px}
-.tw-back{position:absolute;left:14%;right:-7%;top:16%;bottom:-11%;border-radius:18px;background:#1a1d23;border:1px solid rgba(255,255,255,.05);transform:rotate(0deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.tw{position:relative;z-index:1;text-align:left;padding:16px 18px 16px;border-radius:16px;background:#1d2027;border:1px solid rgba(255,255,255,.09);
-  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 28px 50px -24px rgba(0,0,0,.85);transform:rotate(-2.2deg);transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
-.tcard-web .tw,.tcard-ct .tw{transform:rotate(1.8deg)}
-.tools .tcard:hover .tw{transform:rotate(0) translateY(-4px);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 36px 60px -26px rgba(0,0,0,.9)}
-.tools .tcard:hover .tw-back{transform:translate(6px,6px) rotate(1.5deg)}
-.tw-hd{display:flex;align-items:center;gap:9px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
-.tw-ic{flex:none;display:grid;place-items:center;width:22px;height:22px;color:#c9ced8}
-.tw-ic svg{width:17px;height:17px}
-.tools .tw-hd .tcard-sub{flex:1;min-width:0;margin:0;max-width:none;font-size:14px;font-weight:600;color:#f2f4f8;letter-spacing:-.01em;line-height:1.35}
-.tw-sp{flex:1}
-.tools .tcard-top{display:flex;align-items:center;gap:6px;margin:0;flex:none}
-.tools .pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.08em;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.06);color:#d6dae2;border:1px solid rgba(255,255,255,.1);box-shadow:none}
-.tools .pill-new{background:var(--blue,#0047BB);color:#fff;border-color:transparent}
+.tools .tcard:hover{transform:scale(1.012);border-color:rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 70px -36px rgba(0,0,0,.95)}
+.tc-copy{position:relative;z-index:2;padding:30px 32px 0;text-align:left}
+.tc-eb{display:flex;align-items:center;gap:8px;min-height:22px;margin-bottom:10px}
+.tools .pill{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.1em;padding:0;border:0;background:none;color:#9aa3b2;box-shadow:none;border-radius:0}
+.tools .pill-new{color:#5b9dff;background:none}
 .tools .pill-new::after{display:none}
+.tools .pill-live{color:#9aa3b2}
 .tools .pill-live i{width:6px;height:6px;border-radius:50%;background:#10b981;position:relative;animation:none;box-shadow:none}
 .tools .pill-live i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(16,185,129,.5);animation:toolsPing 2.4s cubic-bezier(.2,.8,.2,1) infinite}
 @keyframes toolsPing{0%{transform:scale(.5);opacity:.9}80%,100%{transform:scale(1.6);opacity:0}}
-.tools .tcard-tag{display:none}
-/* fields: label over value, two columns like the sample */
-.tools .twf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;border:0}
-.tools .twf li{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none;text-align:left;min-width:0}
-.tools .twf li:last-child:nth-child(odd){grid-column:1/-1}
-.tools .tfeat.twf li b{order:1;font-size:11.5px;font-weight:500;color:#7f8796;letter-spacing:0;transform:none!important}
-.tools .tfeat.twf li span{order:2;font-size:14px;font-weight:600;color:#f2f4f8;text-align:left}
-.tools .tchips.twf li span{order:1;font-size:10px;font-weight:600;letter-spacing:.12em;color:#7f8796}
-.tools .tchips.twf li b{order:2;font-size:18px;font-weight:700;color:#f2f4f8;letter-spacing:-.02em;transform:none!important}
-.tools .tchips.twf{gap:14px 16px}
-/* WebTrader: segmented bar */
-.tw-bar{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;height:20px;margin:0 0 14px}
-.tw-bar i{border-radius:2px;background:rgba(255,255,255,.08)}
-.tw-bar i:nth-child(-n+19){background:#2f7bff}
-/* speech bubble = the card's link */
-.tools .tlink.tw-bubble{position:absolute;z-index:2;right:-26px;bottom:-24px;display:inline-flex;align-items:center;gap:7px;margin:0;padding:10px 15px;border-radius:14px 14px 4px 14px;
-  background:var(--blue,#0047BB);color:#fff!important;font-size:13.5px;font-weight:600;box-shadow:0 14px 28px -12px rgba(0,71,187,.8);transform:rotate(-3deg);animation:twFloat 4.5s ease-in-out infinite;transition:background .3s}
-.tcard-web .tlink.tw-bubble{transform:rotate(3deg);animation-delay:-1.5s}
-.tcard-pro .tlink.tw-bubble{animation-delay:-3s}
-.tools .tlink.tw-bubble:hover{background:#0348CD}
-.tools .tlink::before,.tools .tlink::after{display:none!important}
-.tools .tlink svg{width:13px;height:13px;transition:transform .3s}
-.tools .tlink:hover svg{transform:translateX(3px)}
-@keyframes twFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
-/* title + description */
-.tools .tcard h3{margin:0 0 12px;font-size:clamp(28px,2.6vw,38px);line-height:1.1;font-weight:600;letter-spacing:-.03em;color:#fff;text-wrap:balance}
-.tools .tcard .tcard-desc{margin:0 auto;max-width:42ch;font-size:15.5px;line-height:1.6;color:#8a92a0}
-/* reveal: fields and bar fill in (JS sets .tools-fx / .is-in) */
-.tools-fx .tools .twf li{opacity:0;translate:0 6px;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.8,.2,1)}
-.tools-fx .tools .tcard.is-in .twf li{opacity:1;translate:0 0}
-.tools-fx .tools .tcard.is-in .twf li:nth-child(2){transition-delay:.1s}.tools-fx .tools .tcard.is-in .twf li:nth-child(3){transition-delay:.2s}.tools-fx .tools .tcard.is-in .twf li:nth-child(4){transition-delay:.3s}
-.tools-fx .tools .tw-bar i:nth-child(-n+19){transform:scaleY(.25);opacity:.3;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s}
-.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(-n+19){transform:none;opacity:1}
-.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(1){transition-delay:0.235s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(2){transition-delay:0.270s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(3){transition-delay:0.305s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(4){transition-delay:0.340s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(5){transition-delay:0.375s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(6){transition-delay:0.410s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(7){transition-delay:0.445s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(8){transition-delay:0.480s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(9){transition-delay:0.515s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(10){transition-delay:0.550s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(11){transition-delay:0.585s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(12){transition-delay:0.620s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(13){transition-delay:0.655s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(14){transition-delay:0.690s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(15){transition-delay:0.725s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(16){transition-delay:0.760s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(17){transition-delay:0.795s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(18){transition-delay:0.830s}.tools-fx .tools .tcard.is-in .tw-bar i:nth-child(19){transition-delay:0.865s}
-@media (max-width:860px){.tools .tools-grid{grid-template-columns:1fr}}
-@media (max-width:560px){.tools .tcard{padding:40px 22px 40px}.tw-stage{width:calc(100% - 18px);margin-bottom:44px}.tools .tlink.tw-bubble{right:-10px}}
-@media (prefers-reduced-motion:reduce){.tools .pill-live i::after,.tools .tlink.tw-bubble{animation:none}}
+.tools .tcard-tag{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#9aa3b2}
+.tools .tcard-tag::before{content:"\00b7";margin-right:6px}
+.tools .tcard h3{margin:0 0 8px;font-size:clamp(26px,2.4vw,32px);line-height:1.1;font-weight:600;letter-spacing:-.025em;color:#fff}
+.tools .tc-copy .tcard-sub{margin:0;max-width:30ch;font-size:16px;line-height:1.45;color:#aab2c0}
+.tc-img{position:absolute;z-index:1;left:0;right:0;bottom:0;width:100%;height:68%;object-fit:cover;object-position:50% 20%;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%);transform:translateY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.tools .tcard:hover .tc-img{transform:translateY(-8px) scale(1.02)}
+.tc-go{position:absolute;z-index:3;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .3s,transform .3s}
+.tc-go svg{width:18px;height:18px}
+.tc-go:hover,.tc-go:focus-visible{background:var(--blue,#0047BB);border-color:transparent;transform:scale(1.06)}
+.tools-nav{display:flex;justify-content:flex-end;gap:12px;margin-top:6px}
+.tn-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:background .3s,opacity .3s}
+.tn-btn svg{width:18px;height:18px}
+.tn-btn:hover:not(:disabled){background:var(--blue,#0047BB);border-color:transparent}
+.tn-btn:disabled{opacity:.35;cursor:default}
+.tools-fx .tools .tcard{opacity:0;translate:0 18px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .4s}
+.tools-fx .tools .tcard.is-in{opacity:1;translate:0 0}
+.tools-fx .tools .tcard-web.is-in{transition-delay:.08s}.tools-fx .tools .tcard-pro.is-in{transition-delay:.16s}.tools-fx .tools .tcard-ct.is-in{transition-delay:.24s}
+@media (max-width:560px){.tools .tcard{flex-basis:82vw;height:500px}.tc-copy{padding:26px 24px 0}}
+@media (prefers-reduced-motion:reduce){.tools .pill-live i::after{animation:none}.tools-rail{scroll-behavior:auto}}
 .tools .tfi{background:#22242a;color:#6ea2ff}
 .tools li:hover .tfi{background:#2f7bff;color:#fff}
 .tools .ti-box{background:#2f7bff}
@@ -1239,60 +1217,52 @@
 <!-- ============ TOOLS (dark) ============ -->
 <section class="section tools" id="tools" aria-labelledby="tools-title">
   <div class="container">
-    <div class="head center">
+    <div class="head tools-head">
       <span class="eyebrow eyebrow-blue" data-aos="fade-up">TOOLS</span>
       <h2 class="h2 h2-light" id="tools-title" data-aos="fade-up">Trade with more flexibility</h2>
     </div>
-
-    <div class="tools-grid">
-      <article class="tcard tcard-copy" data-aos="fade-up">
-        <div class="tw-stage">
-          <span class="tw-back" aria-hidden="true"></span>
-          <div class="tw"><div class="tw-hd"><span class="tw-ic" aria-hidden="true"><svg><use href="#i-copy"/></svg></span><p class="tcard-sub">Follow Strategies. Stay in Control.</p><div class="tcard-top"><span class="pill pill-new">NEW</span></div></div>
-            <ul class="tfeat twf"><li><b>Minimum Deposit</b><span>USD 10</span></li><li><b>Multiple Strategies</b><span>Available</span></li><li><b>Risk Controls</b><span>Built in</span></li></ul>
+  </div>
+  <div class="tools-rail" data-tools-rail tabindex="0" aria-label="Trading tools">
+        <article class="tcard tcard-copy">
+          <div class="tc-copy">
+            <div class="tc-eb"><span class="pill pill-new">NEW</span></div>
+            <h3>STAR Copy</h3>
+            <p class="tcard-sub">Follow Strategies. Stay in Control.</p>
           </div>
-          <a href="star-copy.html" class="tlink tw-bubble">Explore STAR Copy <svg class="ico"><use href="#i-arrow-right"/></svg></a>
-        </div>
-        <h3>STAR Copy</h3>
-        <p class="tcard-desc">Explore STAR Masters, review their profiles and performance statistics, and automatically mirror selected strategies.</p>
-      </article>
-
-      <article class="tcard tcard-web" data-aos="fade-up" data-aos-delay="100">
-        <div class="tw-stage">
-          <span class="tw-back" aria-hidden="true"></span>
-          <div class="tw"><div class="tw-hd"><span class="tw-ic" aria-hidden="true"><svg><use href="#i-window"/></svg></span><p class="tcard-sub">Trade Directly From Your Browser</p><div class="tcard-top"><span class="pill pill-live"><i></i>LIVE</span><span class="tcard-tag">WEB PLATFORM</span></div></div><div class="tw-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <ul class="tfeat twf"><li><b>Browser-Based</b><span>No download required</span></li><li><b>Live Pricing</b><span>Access market data</span></li><li><b>Trading Tools</b><span>Charts and order management</span></li></ul>
+          <img class="tc-img" src="assets/img/tools-star-copy-v1.webp" alt="A smartphone showing a copy-trading strategy with a mirrored performance line" width="900" height="1117" loading="lazy" decoding="async">
+          <a class="tc-go" href="star-copy.html" aria-label="Explore STAR Copy"><svg aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+        </article>
+        <article class="tcard tcard-web">
+          <div class="tc-copy">
+            <div class="tc-eb"><span class="pill pill-live"><i></i>LIVE</span><span class="tcard-tag">WEB PLATFORM</span></div>
+            <h3>STAR WebTrader</h3>
+            <p class="tcard-sub">Trade Directly From Your Browser</p>
           </div>
-          <a href="star-webtrader.html" class="tlink tw-bubble">Open WebTrader <svg class="ico"><use href="#i-arrow-right"/></svg></a>
-        </div>
-        <h3>STAR WebTrader</h3>
-        <p class="tcard-desc">Access markets, charts and trading tools through your browser, with no software download required.</p>
-      </article>
-
-      <article class="tcard tcard-pro" data-aos="fade-up" data-aos-delay="200">
-        <div class="tw-stage">
-          <span class="tw-back" aria-hidden="true"></span>
-          <div class="tw"><div class="tw-hd"><span class="tw-ic" aria-hidden="true"><svg><use href="#i-pie"/></svg></span><p class="tcard-sub">PAMM Investing With STARTRADER</p></div>
-            <ul class="tfeat twf"><li><b>Strategy Managers</b><span>Review available profiles</span></li><li><b>Investor Portal</b><span>Manage your allocations</span></li><li><b>Multiple Markets</b><span>Forex, metals, shares, indices and commodities</span></li></ul>
+          <img class="tc-img" src="assets/img/tools-webtrader-v1.webp" alt="A laptop showing a trading chart in a browser window" width="900" height="1117" loading="lazy" decoding="async">
+          <a class="tc-go" href="star-webtrader.html" aria-label="Open WebTrader"><svg aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+        </article>
+        <article class="tcard tcard-pro">
+          <div class="tc-copy">
+            <div class="tc-eb"></div>
+            <h3>Pro-Link</h3>
+            <p class="tcard-sub">PAMM Investing With STARTRADER</p>
           </div>
-          <a href="pamm-trade.html" class="tlink tw-bubble">Explore Pro-Link <svg class="ico"><use href="#i-arrow-right"/></svg></a>
-        </div>
-        <h3>Pro-Link</h3>
-        <p class="tcard-desc">Explore strategy managers, review performance history and allocate funds through your investor account.</p>
-      </article>
-
-      <article class="tcard tcard-ct" data-aos="fade-up" data-aos-delay="300">
-        <div class="tw-stage">
-          <span class="tw-back" aria-hidden="true"></span>
-          <div class="tw"><div class="tw-hd"><span class="tw-ic" aria-hidden="true"><svg><use href="#i-swap"/></svg></span><span class="tw-sp"></span></div>
-            <ul class="tchips twf"><li><b>Flexible</b><span>STRATEGY SELECTION</span></li><li><b>Real-Time</b><span>MONITORING</span></li><li><b>Multiple</b><span>STRATEGIES</span></li><li><b>24/7</b><span>SUPPORT</span></li></ul>
+          <img class="tc-img" src="assets/img/tools-pro-link-v1.webp" alt="A tablet showing a managed-account allocation dashboard" width="900" height="1117" loading="lazy" decoding="async">
+          <a class="tc-go" href="pamm-trade.html" aria-label="Explore Pro-Link"><svg aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+        </article>
+        <article class="tcard tcard-ct">
+          <div class="tc-copy">
+            <div class="tc-eb"></div>
+            <h3>Copy Trade</h3>
+            <p class="tcard-sub">Explore strategy providers, review their profiles and choose strategies to follow.</p>
           </div>
-          
-        </div>
-        <h3>Copy Trade</h3>
-        <p class="tcard-desc">Explore strategy providers, review their profiles and choose strategies to follow.</p>
-      </article>
-    </div>
+          <img class="tc-img" src="assets/img/tools-copy-trade-v1.webp" alt="Two smartphones showing the same trade, one mirroring the other" width="900" height="1117" loading="lazy" decoding="async">
+          <a class="tc-go" href="copy-trade.html" aria-label="Explore Copy Trade"><svg aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+        </article>
+  </div>
+  <div class="container tools-nav">
+    <button type="button" class="tn-btn" data-tools-prev aria-label="Previous"><svg aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <button type="button" class="tn-btn" data-tools-next aria-label="Next"><svg aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
   </div>
 </section>
 
@@ -1699,6 +1669,15 @@ if(!reduce&&'IntersectionObserver'in window){document.documentElement.classList.
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:.25});
 cards.forEach(function(c){io.observe(c);});}
 })();
+</script>
+<script>
+/* tools carousel: prev / next (2026-11-30) */
+(function(){var r=document.querySelector('[data-tools-rail]');if(!r)return;var p=document.querySelector('[data-tools-prev]'),n=document.querySelector('[data-tools-next]');
+function step(){var c=r.querySelector('.tcard');return c?c.getBoundingClientRect().width+20:400;}
+function upd(){p.disabled=r.scrollLeft<=4;n.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;}
+p.addEventListener('click',function(){r.scrollBy({left:-step(),behavior:'smooth'});});
+n.addEventListener('click',function(){r.scrollBy({left:step(),behavior:'smooth'});});
+r.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();
 </script>
 </body>
 </html>
