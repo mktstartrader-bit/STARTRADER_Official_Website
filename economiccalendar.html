@@ -329,6 +329,14 @@
   .ec-hero > .container{order:1;position:relative;z-index:2}
 }
 @media (max-width:980px){.ec-hero > .acct-hero-bg,.ec-hero > .pf-hero-bg,.ec-hero > .wb-hero-scrim,.ec-hero > .ct-hero-veil,.ec-hero > .hero-glow,.ec-hero > .hero-shape,.ec-hero > .pm-hero-video,.ec-hero > .wb-hero-video,.ec-hero > .acct-hero-video{display:none!important}}
+
+/* hero: less crowded (2026-11-30) - art confined to the right half and smaller, copy owns the left half */
+@media (min-width:981px){
+  .ec-hero{min-height:min(640px,calc(100svh - var(--nav-h)))!important}
+  .ec-hero-banner{left:auto!important;right:max(24px,calc((100vw - 1200px)/2))!important;width:50%!important;max-width:760px;height:auto!important;top:50%!important;bottom:auto!important;transform:translateY(calc(-50% + var(--nav-h)/2));object-fit:contain!important;aspect-ratio:16/9;object-position:65% 50%!important}
+  .ec-hero .wb-hero-inner>*{max-width:min(600px,48%)}
+  .ec-hero .wb-h1{font-size:clamp(40px,4vw,60px);white-space:nowrap;max-width:none!important}
+}
 </style>
 
   <!-- Structured data — breadcrumb -->
