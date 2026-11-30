@@ -183,69 +183,72 @@
 @media (max-width:720px){.trusted .trusted-stats.trusted-stats--words li{flex:1 0 100%}}
 .trusted-stats--words .stat-cap{max-width:30ch;margin-inline:auto;text-transform:none;letter-spacing:0;line-height:1.5}
 
-/* tools: minimal frosted-glass cards (2026-11-30) — one neutral glass treatment for all four cards,
-   no per-card colours, neon top strokes or blue gradients; plain dark section */
-.tools{background:#05070d!important}
-.tools .tools-grid{gap:20px}
-.tools .tcard{background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.03));
-  -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
-  border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:30px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 24px 60px -36px rgba(0,0,0,.8)}
-.tools .tcard::after{display:none}
-.tools .tcard:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 70px -36px rgba(0,0,0,.85)}
-.tools .tcard h3{font-size:22px;font-weight:700;letter-spacing:-.015em}
-.tools .tcard-sub{color:#c3cbdb}
-.tools .tcard .tcard-desc{color:#98a3b8}
-.tools .pill,.tools .pill-new,.tools .pill-live{background:rgba(255,255,255,.08);color:#e6ebf5;border:1px solid rgba(255,255,255,.14);font-weight:600;letter-spacing:.08em}
-.tools .pill-live i{background:#34d99b;box-shadow:none;animation:none}
-.tools .tcard-tag{color:#8d97ab}
-.tools .tfeat{gap:0;margin-top:22px;border-top:1px solid rgba(255,255,255,.09)}
-.tools .tfeat li{flex-direction:row;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border:0;border-bottom:1px solid rgba(255,255,255,.09);border-radius:0;background:none}
-.tools .tfeat b{font-weight:600;color:#eef2f8}
-.tools .tfeat span{color:#8d97ab;text-align:right}
-.tools .tchips{gap:0;margin-top:22px;border-top:1px solid rgba(255,255,255,.09)}
-.tools .tchips li{padding:18px 0;border:0;border-bottom:1px solid rgba(255,255,255,.09);border-radius:0;background:none}
-.tools .tchips li:nth-child(odd){padding-right:16px;border-right:1px solid rgba(255,255,255,.09)}
-.tools .tchips li:nth-child(even){padding-left:20px}
-.tools .tchips b{font-size:20px;font-weight:700}
-.tools .tchips span{color:#8d97ab;font-weight:600}
-.tools .tlink{color:#fff}
-.tools .tlink svg{transition:transform .3s var(--ease)}
-.tools .tlink:hover svg{transform:translateX(3px)}
-@media (max-width:560px){.tools .tcard{padding:22px}.tools .tfeat li{flex-direction:column;gap:2px}.tools .tfeat span{text-align:left}}
-
-/* tools: micro-interactions (2026-11-30) — slight tilt, rows draw in on scroll (no hover lighting).
-   Gated on .tools-fx (set by the inline script) so the cards are complete without JS or with reduced motion. */
-.tools .tcard{--mx:50%;--my:0%;--rx:0deg;--ry:0deg;--lift:0px;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .45s}
-.tools .tcard:hover{--lift:-4px;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift))}
-.tools .tcard.is-tilting{transition:transform .12s linear,border-color .35s,box-shadow .45s}
-/* rows: hairlines drawn as pseudo lines so they can sweep in */
-.tools .tfeat,.tools .tchips{border-top:0;position:relative}
-.tools .tfeat::before,.tools .tchips::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.09);transform-origin:left}
-.tools .tfeat li,.tools .tchips li{position:relative;border-bottom:0}
-.tools .tfeat li::after,.tools .tchips li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.09);transform-origin:left}
-.tools .tfeat b,.tools .tfeat span,.tools .tchips b,.tools .tchips span{transition:transform .35s cubic-bezier(.2,.8,.2,1),color .3s}
-.tools .tfeat li:hover b{transform:translateX(4px)}
-.tools .tfeat li:hover span{color:#dfe5f0}
-.tools .tchips li:hover b{transform:translateY(-2px);color:#fff}
-.tools .tchips li:hover span{color:#c3cbdb}
-/* scroll reveal (JS on only) */
-.tools-fx .tools .tfeat::before,.tools-fx .tools .tchips::before,.tools-fx .tools .tfeat li::after,.tools-fx .tools .tchips li::after{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.tools-fx .tools .tfeat li,.tools-fx .tools .tchips li{opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.tools-fx .tools .tcard.is-in .tfeat::before,.tools-fx .tools .tcard.is-in .tchips::before,.tools-fx .tools .tcard.is-in li::after{transform:scaleX(1)}
-.tools-fx .tools .tcard.is-in li{opacity:1;transform:none}
-.tools-fx .tools .tcard.is-in li:nth-child(1),.tools-fx .tools .tcard.is-in li:nth-child(1)::after{transition-delay:.12s}
-.tools-fx .tools .tcard.is-in li:nth-child(2),.tools-fx .tools .tcard.is-in li:nth-child(2)::after{transition-delay:.22s}
-.tools-fx .tools .tcard.is-in li:nth-child(3),.tools-fx .tools .tcard.is-in li:nth-child(3)::after{transition-delay:.32s}
-.tools-fx .tools .tcard.is-in li:nth-child(4),.tools-fx .tools .tcard.is-in li:nth-child(4)::after{transition-delay:.42s}
-/* badges: soft live pulse, slow shimmer on NEW */
-.tools .pill-live i{position:relative}
-.tools .pill-live i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(52,217,155,.6);animation:toolsPing 2.4s cubic-bezier(.2,.8,.2,1) infinite}
+/* tools: light frosted cards (2026-11-30, from the shared sample) — light grey section, white glass card with a faint cool haze,
+   an inner glass "widget" panel holding the card's rows and button, title + description below. Content unchanged. */
+.tools{background:#eef1f5!important;color:var(--text,#0b1220)}
+.tools .eyebrow{color:#5b6b86}
+.tools .h2.h2-light{color:#0f1b33}
+.tools .tools-grid{gap:22px}
+.tools .tcard{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:22px 22px 26px;border-radius:28px;
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(250,252,255,.78));border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 1px 0 rgba(255,255,255,1) inset,0 18px 50px -28px rgba(30,45,80,.22),0 2px 6px rgba(30,45,80,.04);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.tools .tcard::before{content:"";position:absolute;z-index:-1;left:12%;top:-18%;width:76%;height:70%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(196,214,236,.55),rgba(196,214,236,0));filter:blur(20px);pointer-events:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.tools .tcard::after{display:none!important}
+.tools .tcard:hover{transform:translateY(-4px);box-shadow:0 1px 0 #fff inset,0 28px 60px -30px rgba(30,45,80,.3),0 2px 6px rgba(30,45,80,.05)}
+.tools .tcard:hover::before{transform:translateY(10%) scale(1.08)}
+.tpanel{flex:1;display:flex;flex-direction:column;gap:14px;text-align:left;padding:20px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(244,247,251,.6));border:1px solid rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);
+  box-shadow:0 1px 0 #fff inset,0 10px 30px -18px rgba(30,45,80,.18)}
+.tpanel-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px}
+.tools .tpanel-hd .tcard-sub{margin:0;max-width:none;font-size:15px;font-weight:600;letter-spacing:-.01em;color:#2b3a58}
+.tools .tpanel-hd .tcard-top{margin:0;gap:8px;flex:none}
+.tools .tcard h3{text-align:left;margin:22px 4px 6px;font-size:20px;font-weight:600;letter-spacing:-.015em;color:#14213d}
+.tools .tcard .tcard-desc{text-align:left;min-height:3.2em;margin:0 4px;font-size:14px;line-height:1.6;color:#6b7891}
+.tools .pill{background:#fff;color:#3a4866;border:1px solid rgba(30,45,80,.1);box-shadow:0 1px 2px rgba(30,45,80,.06);font-weight:600;letter-spacing:.08em}
+.tools .pill-live i{background:#18b67a;box-shadow:none;animation:none;position:relative}
+.tools .pill-live i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(24,182,122,.55);animation:toolsPing 2.4s cubic-bezier(.2,.8,.2,1) infinite}
 @keyframes toolsPing{0%{transform:scale(.5);opacity:.9}80%,100%{transform:scale(1.6);opacity:0}}
-.tools .pill-new{background-image:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);background-size:250% 100%;background-repeat:no-repeat;animation:toolsShine 4.5s ease-in-out infinite}
+.tools .tcard-tag{color:#8a96ab;font-size:10.5px}
+/* rows: list items like the sample's "Upcoming Bills" */
+.tools .tfeat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;border:0}
+.tools .tfeat li{display:flex;flex-direction:row;align-items:center;text-align:left;gap:12px;padding:10px 12px;border-radius:14px;border:0;background:rgba(255,255,255,.55);
+  transition:background .3s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.tools .tfeat li:hover{background:#fff;transform:translateX(3px);box-shadow:0 6px 16px -10px rgba(30,45,80,.25)}
+.tools .tfeat b{flex:none;white-space:nowrap;font-size:14.5px;font-weight:600;color:#1d2a45;transform:none!important}
+.tools .tfeat span{flex:1;min-width:0;font-size:13px;color:#6b7891;text-align:right}
+.tfi{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#3a4866;
+  box-shadow:0 1px 0 #fff inset,0 4px 10px -4px rgba(30,45,80,.2);border:1px solid rgba(30,45,80,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1),color .3s}
+.tfi svg{width:16px;height:16px}
+.tools li:hover .tfi{transform:scale(1.08) rotate(-4deg);color:#14213d}
+/* Copy Trade: 2x2 tiles like the sample's input tiles */
+.tools .tchips{list-style:none;margin:0;padding:0;flex:1;align-content:center;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border:0}
+.tools .tchips li{display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:center;gap:4px;padding:16px;border-radius:16px;border:0!important;background:rgba(255,255,255,.6);
+  transition:background .3s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.tools .tchips li:hover{background:#fff;transform:translateY(-3px);box-shadow:0 10px 22px -14px rgba(30,45,80,.3)}
+.tools .tchips .tfi{margin-bottom:8px}
+.tools .tchips b{font-size:20px;font-weight:700;letter-spacing:-.02em;color:#14213d;transform:none!important}
+.tools .tchips span{font-size:10.5px;font-weight:600;letter-spacing:.12em;color:#7b879c}
+/* button: slate pill like the sample */
+.tools .tlink{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 0;padding:13px 20px;border-radius:999px;color:#fff!important;font-weight:600;font-size:15px;
+  background:linear-gradient(180deg,#5a6b8c,#45557a);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 22px -12px rgba(40,55,95,.6);transition:transform .3s,box-shadow .3s,background .3s}
+.tools .tlink:hover{transform:translateY(-1px);background:linear-gradient(180deg,#52638a,#3b4b70);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 14px 26px -12px rgba(40,55,95,.7)}
+.tools .tlink svg{transition:transform .3s}
+.tools .tlink:hover svg{transform:translateX(3px)}
+/* scroll reveal: rows rise in one after another (JS sets .tools-fx / .is-in) */
+.tools-fx .tools .tfeat li,.tools-fx .tools .tchips li{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+.tools-fx .tools .tcard.is-in li{opacity:1;transform:none}
+.tools-fx .tools .tcard.is-in li:nth-child(2){transition-delay:.1s}
+.tools-fx .tools .tcard.is-in li:nth-child(3){transition-delay:.2s}
+.tools-fx .tools .tcard.is-in li:nth-child(4){transition-delay:.3s}
+.tools-fx .tools .tcard.is-in .tfeat li:hover{transform:translateX(3px);transition-delay:0s}
+.tools-fx .tools .tcard.is-in .tchips li:hover{transform:translateY(-3px);transition-delay:0s}
+.tools .pill-new{background-image:linear-gradient(110deg,transparent 30%,rgba(120,140,180,.22) 50%,transparent 70%);background-size:250% 100%;background-repeat:no-repeat;animation:toolsShine 4.5s ease-in-out infinite}
 @keyframes toolsShine{0%,55%{background-position:130% 0}85%,100%{background-position:-30% 0}}
-@media (hover:none),(prefers-reduced-motion:reduce){.tools .tcard,.tools .tcard:hover{transform:none}}
-@media (prefers-reduced-motion:reduce){.tools .pill-live i::after,.tools .pill-new{animation:none}}
+@media (max-width:560px){.tools .tcard{padding:16px 16px 22px}.tpanel{padding:16px}.tools .tfeat li{align-items:flex-start;flex-wrap:wrap}.tools .tfeat span{flex-basis:100%;text-align:left;padding-left:46px;margin-top:-6px}}
+@media (prefers-reduced-motion:reduce){.tools .pill-live i::after,.tools .pill-new{animation:none}.tools .tcard,.tools .tcard:hover{transform:none}}
 </style>
   <style>
 /* ---------- Layout ---------- */
@@ -1236,41 +1239,49 @@
     <div class="tools-grid">
       <!-- STAR Copy -->
       <article class="tcard tcard-copy" data-aos="fade-up">
-        <div class="tcard-top"><span class="pill pill-new">NEW</span></div>
+        <div class="tpanel">
+          <div class="tpanel-hd"><p class="tcard-sub">Follow Strategies. Stay in Control.</p>
+            <div class="tcard-top"><span class="pill pill-new">NEW</span></div></div>
+          <ul class="tfeat"><li><i class="tfi" aria-hidden="true"><svg><use href="#i-wallet"/></svg></i><b>Minimum Deposit</b><span>USD 10</span></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-layers"/></svg></i><b>Multiple Strategies</b><span>Available</span></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-shield"/></svg></i><b>Risk Controls</b><span>Built in</span></li></ul>
+          <a href="star-copy.html" class="tlink">Explore STAR Copy <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+        </div>
         <h3>STAR Copy</h3>
-        <p class="tcard-sub">Follow Strategies. Stay in Control.</p>
         <p class="tcard-desc">Explore STAR Masters, review their profiles and performance statistics, and automatically mirror selected strategies.</p>
-        <ul class="tfeat"><li><b>Minimum Deposit</b><span>USD 10</span></li><li><b>Multiple Strategies</b><span>Available</span></li><li><b>Risk Controls</b><span>Built in</span></li></ul>
-        <a href="star-copy.html" class="tlink">Explore STAR Copy <svg class="ico"><use href="#i-arrow-right"/></svg></a>
       </article>
 
       <!-- STAR WebTrader -->
       <article class="tcard tcard-web" data-aos="fade-up" data-aos-delay="100">
-        <div class="tcard-top">
+        <div class="tpanel">
+          <div class="tpanel-hd"><p class="tcard-sub">Trade Directly From Your Browser</p>
+            <div class="tcard-top">
           <span class="pill pill-live"><i></i>LIVE</span>
           <span class="tcard-tag">WEB PLATFORM</span>
+        </div></div>
+          <ul class="tfeat"><li><i class="tfi" aria-hidden="true"><svg><use href="#i-window"/></svg></i><b>Browser-Based</b><span>No download required</span></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-chart"/></svg></i><b>Live Pricing</b><span>Access market data</span></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-gear"/></svg></i><b>Trading Tools</b><span>Charts and order management</span></li></ul>
+          <a href="star-webtrader.html" class="tlink">Open WebTrader <svg class="ico"><use href="#i-arrow-right"/></svg></a>
         </div>
         <h3>STAR WebTrader</h3>
-        <p class="tcard-sub">Trade Directly From Your Browser</p>
         <p class="tcard-desc">Access markets, charts and trading tools through your browser, with no software download required.</p>
-        <ul class="tfeat"><li><b>Browser-Based</b><span>No download required</span></li><li><b>Live Pricing</b><span>Access market data</span></li><li><b>Trading Tools</b><span>Charts and order management</span></li></ul>
-        <a href="star-webtrader.html" class="tlink">Open WebTrader <svg class="ico"><use href="#i-arrow-right"/></svg></a>
       </article>
 
       <!-- Pro-Link -->
       <article class="tcard tcard-pro" data-aos="fade-up" data-aos-delay="200">
+        <div class="tpanel">
+          <div class="tpanel-hd"><p class="tcard-sub">PAMM Investing With STARTRADER</p></div>
+          <ul class="tfeat"><li><i class="tfi" aria-hidden="true"><svg><use href="#i-user"/></svg></i><b>Strategy Managers</b><span>Review available profiles</span></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-monitor"/></svg></i><b>Investor Portal</b><span>Manage your allocations</span></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-globe"/></svg></i><b>Multiple Markets</b><span>Forex, metals, shares, indices and commodities</span></li></ul>
+          <a href="pamm-trade.html" class="tlink">Explore Pro-Link <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+        </div>
         <h3>Pro-Link</h3>
-        <p class="tcard-sub">PAMM Investing With STARTRADER</p>
         <p class="tcard-desc">Explore strategy managers, review performance history and allocate funds through your investor account.</p>
-        <ul class="tfeat"><li><b>Strategy Managers</b><span>Review available profiles</span></li><li><b>Investor Portal</b><span>Manage your allocations</span></li><li><b>Multiple Markets</b><span>Forex, metals, shares, indices and commodities</span></li></ul>
-        <a href="pamm-trade.html" class="tlink">Explore Pro-Link <svg class="ico"><use href="#i-arrow-right"/></svg></a>
       </article>
 
       <!-- Copy Trade -->
       <article class="tcard tcard-ct" data-aos="fade-up" data-aos-delay="300">
+        <div class="tpanel">
+          <ul class="tchips"><li><i class="tfi" aria-hidden="true"><svg><use href="#i-swap"/></svg></i><b>Flexible</b><span>STRATEGY SELECTION</span></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-clock"/></svg></i><b>Real-Time</b><span>MONITORING</span></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-copy"/></svg></i><b>Multiple</b><span>STRATEGIES</span></li><li><i class="tfi" aria-hidden="true"><svg><use href="#i-headset"/></svg></i><b>24/7</b><span>SUPPORT</span></li></ul>
+        </div>
         <h3>Copy Trade</h3>
         <p class="tcard-desc">Explore strategy providers, review their profiles and choose strategies to follow.</p>
-        <ul class="tchips"><li><b>Flexible</b><span>STRATEGY SELECTION</span></li><li><b>Real-Time</b><span>MONITORING</span></li><li><b>Multiple</b><span>STRATEGIES</span></li><li><b>24/7</b><span>SUPPORT</span></li></ul>
       </article>
     </div>
   </div>
@@ -1671,19 +1682,13 @@
 <script src="assets/js/vendor/aos.min.js" defer></script>
 <script src="assets/js/main.min.js?v=pb35" defer></script>
 <script>
-/* tools section: slight tilt, rows reveal on scroll (2026-11-30) */
+/* tools section: rows reveal on scroll (2026-11-30) */
 (function(){var sec=document.getElementById('tools');if(!sec)return;
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
 var cards=[].slice.call(sec.querySelectorAll('.tcard'));
 if(!reduce&&'IntersectionObserver'in window){document.documentElement.classList.add('tools-fx');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:.25});
 cards.forEach(function(c){io.observe(c);});}
-if(reduce||!fine)return;
-cards.forEach(function(c){var raf=0;
-c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){c.classList.add('is-tilting');
-c.style.setProperty('--ry',((x-.5)*5).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*4).toFixed(2)+'deg');});});
-c.addEventListener('pointerleave',function(){cancelAnimationFrame(raf);c.classList.remove('is-tilting');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});});
 })();
 </script>
 </body>
