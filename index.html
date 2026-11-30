@@ -182,6 +182,40 @@
 .trusted .trusted-stats.trusted-stats--words .stat-num{display:block;font-size:clamp(20px,2.2vw,30px)!important;line-height:1.2;letter-spacing:-.01em}
 @media (max-width:720px){.trusted .trusted-stats.trusted-stats--words li{flex:1 0 100%}}
 .trusted-stats--words .stat-cap{max-width:30ch;margin-inline:auto;text-transform:none;letter-spacing:0;line-height:1.5}
+
+/* tools: minimal frosted-glass cards (2026-11-30) — one neutral glass treatment for all four cards,
+   no per-card colours or neon top strokes; soft brand-blue light behind the grid gives the frost something to blur */
+.tools{overflow:hidden;isolation:isolate}
+.tools::before,.tools::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none}
+.tools::before{width:46vw;height:46vw;max-width:680px;max-height:680px;left:8%;top:34%;background:rgba(0,71,187,.38)}
+.tools::after{width:38vw;height:38vw;max-width:560px;max-height:560px;right:6%;top:58%;background:rgba(0,40,140,.42)}
+.tools .tools-grid{gap:20px}
+.tools .tcard{background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.03));
+  -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
+  border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:30px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 24px 60px -36px rgba(0,0,0,.8)}
+.tools .tcard::after{display:none}
+.tools .tcard:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 70px -36px rgba(0,0,0,.85)}
+.tools .tcard h3{font-size:22px;font-weight:700;letter-spacing:-.015em}
+.tools .tcard-sub{color:#c3cbdb}
+.tools .tcard .tcard-desc{color:#98a3b8}
+.tools .pill,.tools .pill-new,.tools .pill-live{background:rgba(255,255,255,.08);color:#e6ebf5;border:1px solid rgba(255,255,255,.14);font-weight:600;letter-spacing:.08em}
+.tools .pill-live i{background:#34d99b;box-shadow:none;animation:none}
+.tools .tcard-tag{color:#8d97ab}
+.tools .tfeat{gap:0;margin-top:22px;border-top:1px solid rgba(255,255,255,.09)}
+.tools .tfeat li{flex-direction:row;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border:0;border-bottom:1px solid rgba(255,255,255,.09);border-radius:0;background:none}
+.tools .tfeat b{font-weight:600;color:#eef2f8}
+.tools .tfeat span{color:#8d97ab;text-align:right}
+.tools .tchips{gap:0;margin-top:22px;border-top:1px solid rgba(255,255,255,.09)}
+.tools .tchips li{padding:18px 0;border:0;border-bottom:1px solid rgba(255,255,255,.09);border-radius:0;background:none}
+.tools .tchips li:nth-child(odd){padding-right:16px;border-right:1px solid rgba(255,255,255,.09)}
+.tools .tchips li:nth-child(even){padding-left:20px}
+.tools .tchips b{font-size:20px;font-weight:700}
+.tools .tchips span{color:#8d97ab;font-weight:600}
+.tools .tlink{color:#fff}
+.tools .tlink svg{transition:transform .3s var(--ease)}
+.tools .tlink:hover svg{transform:translateX(3px)}
+@media (max-width:560px){.tools .tcard{padding:22px}.tools .tfeat li{flex-direction:column;gap:2px}.tools .tfeat span{text-align:left}}
 </style>
   <style>
 /* ---------- Layout ---------- */
