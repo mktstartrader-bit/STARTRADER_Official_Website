@@ -6399,3 +6399,7 @@ body:has(.nav-item.has-mega:hover)::after,body:has(.nav-item.has-mega:focus-with
 .mega,.mega--center,.site-header:has(.nav-item.has-mega:hover)::before,.site-header:has(.nav-item.has-mega:focus-within)::before,.site-header:has(.nav-item.has-mega.is-open)::before{background:rgba(0,0,0,.5)!important;-webkit-backdrop-filter:blur(80px)!important;backdrop-filter:blur(80px)!important}
 /* header bar: same glass as the mega menu and cookie banner (2026-12-01) */
 .site-header::before{background:rgba(0,0,0,.5)!important;-webkit-backdrop-filter:blur(80px)!important;backdrop-filter:blur(80px)!important}
+/* mega menu over frosted page elements (2026-12-01): a backdrop-filtered element under the glass panel is not blurred
+   again by the panel (nested backdrops), so frosted cards showed through as hard-edged darker blocks. While a menu is
+   open, page elements drop their own backdrop blur so the panel's 80px blur covers everything evenly. */
+html.mega-open main *,html.mega-open main{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
