@@ -6448,3 +6448,7 @@ html.mega-open .mega,html.mega-open .mega--center{background:transparent!importa
 
 /* steps sections: white boxes without border line (2026-12-01) */
 .htrade-intro,.htrade-steps,.stl-step,.psb-step,.ssp-step,.xp-step,.syn-card--step,.lk-step,.next-card{border:0!important}
+
+/* product tables: no nested backdrop-filter under the glass header (Chrome read the dark body
+   through it and the header bar showed a dark band beside the card) (2026-12-01) */
+.ta-spec-wrap{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.72)!important}
