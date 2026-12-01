@@ -722,6 +722,19 @@
 /* web trader card: soft white silk artwork, low opacity, over the matching gradient */
 .plat-web::after{content:"";position:absolute;inset:32% 0 0 0;z-index:0;pointer-events:none;background:url(assets/img/web-card-rings.webp) center top/cover no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);opacity:.12;mix-blend-mode:multiply;border-radius:inherit}
 .plat-web .link-ur,.plat-web .plat-tablet{z-index:2}
+/* tools section: obsidian-arcs background + liquid-glass cards (2026-12-01) */
+.tools{background:linear-gradient(180deg,#000 0,rgba(0,0,0,.82) 14%,rgba(0,0,0,0) 32%),#000 url(assets/img/tools-bg-arcs-v1.webp) 50% 50%/cover no-repeat!important}
+.tools .tools-head .eyebrow{color:#9aa3b2!important}
+@media (max-width:900px){.tools{background-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.82) 10%,rgba(0,0,0,0) 24%),url(assets/img/tools-bg-arcs-v1-900.webp)!important;background-position:62% 50%!important}}
+.tools .tcard,.tools .tcard:hover{border-radius:28px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 28%,rgba(255,255,255,0) 52%),
+    linear-gradient(0deg,rgba(0,71,187,.26) 0%,rgba(0,71,187,.08) 36%,rgba(0,71,187,0) 62%),
+    rgba(8,12,20,.36)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -10px 24px rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.14)!important}
+.tools .tcard:hover{box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -10px 24px rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.22)!important}
+.tools .tn-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 1px rgba(255,255,255,.3)}
 </style>
 
   <!-- Hero background (LCP) -->
@@ -1730,6 +1743,14 @@ function upd(){p.disabled=r.scrollLeft<=4;n.disabled=r.scrollLeft+r.clientWidth>
 p.addEventListener('click',function(){r.scrollBy({left:-step(),behavior:'smooth'});});
 n.addEventListener('click',function(){r.scrollBy({left:step(),behavior:'smooth'});});
 r.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();
+</script>
+<script>
+/* tools cards: liquid glass (assets/js/vendor/liquid-glass.js) loaded when the section nears the viewport; Chromium refracts the arcs at the rim, Safari/Firefox keep the frosted blur */
+(function(){var sec=document.getElementById('tools');if(!sec||!('IntersectionObserver' in window))return;
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-transparency: reduce)').matches)return;
+function apply(){sec.querySelectorAll('.tcard').forEach(function(c){window.liquidGlass(c,{scale:-90,chroma:5,border:.07,mapBlur:12,blur:10,saturate:1.6,radius:28,fallbackBlur:16})})}
+var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();
+if(window.liquidGlass)return apply();var s=document.createElement('script');s.src='assets/js/vendor/liquid-glass.js';s.async=true;s.onload=apply;document.head.appendChild(s)},{rootMargin:'400px'});io.observe(sec)})();
 </script>
 </body>
 </html>
