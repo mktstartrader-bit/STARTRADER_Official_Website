@@ -6436,3 +6436,13 @@ html.mega-open .mega,html.mega-open .mega--center{background:transparent!importa
 .ssp-num{box-shadow:0 0 0 6px #fff!important}
 .ac-mini,.ac-mini:hover{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important}
 .partner-card,.partner-card:hover{box-shadow:none!important}
+
+/* product tables: TradingView's embed now writes inline width/height:100% on the container,
+   squashing the widget so its sparkline overlaps the price; lock the render size (2026-12-01) */
+.fx-tv-in{width:400px!important;height:190px!important}
+.fx-tv-in iframe,.fx-tv-in .tradingview-widget-container__widget{width:400px!important;height:190px!important}
+.fx-tv{height:18px!important}
+.fx-tv-in{top:-29px!important}
+
+/* steps sections: white boxes without border line (2026-12-01) */
+.htrade-intro,.htrade-steps,.stl-step,.psb-step,.ssp-step,.xp-step,.syn-card--step,.lk-step,.next-card{border:0!important}
