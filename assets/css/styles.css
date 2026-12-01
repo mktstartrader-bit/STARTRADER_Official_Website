@@ -6441,8 +6441,10 @@ html.mega-open .mega,html.mega-open .mega--center{background:transparent!importa
    squashing the widget so its sparkline overlaps the price; lock the render size (2026-12-01) */
 .fx-tv-in{width:400px!important;height:190px!important}
 .fx-tv-in iframe,.fx-tv-in .tradingview-widget-container__widget{width:400px!important;height:190px!important}
-.fx-tv{height:18px!important}
-.fx-tv-in{top:-29px!important}
+/* live price at table-text size (~14px): widget at 88% scale, cropped to the price line */
+.fx-tv{height:24px!important;width:210px!important}
+.fx-tv-in{top:-41px!important;left:-14px!important;transform:scale(.875)!important}
+@media (max-width:860px){.fx-tv{width:210px!important}.ta-table td.fx-live{width:222px}}
 
 /* steps sections: white boxes without border line (2026-12-01) */
 .htrade-intro,.htrade-steps,.stl-step,.psb-step,.ssp-step,.xp-step,.syn-card--step,.lk-step,.next-card{border:0!important}
