@@ -6948,7 +6948,7 @@
   if (!header || !window.requestAnimationFrame) return;
   var raf = 0, clipped = [];
   function openPanel() {
-    var m = document.querySelector('.nav-item.has-mega:hover .mega, .nav-item.has-mega.is-open .mega, .nav-item.has-mega:focus-within .mega');
+    var m = document.querySelector('.nav-item.has-mega:hover .mega') || document.querySelector('.nav-item.has-mega.is-open .mega, .nav-item.has-mega:focus-within .mega');
     return m && getComputedStyle(m).visibility !== 'hidden' ? m : null;
   }
   function tick() {
