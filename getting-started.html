@@ -168,6 +168,12 @@
   .hb26 > .hb26-art img{position:static;display:block;width:100%;max-width:100%;height:auto;object-fit:contain;-webkit-mask-image:none;mask-image:none}
   .hb26 > .nb-ticker{order:3}
 }
+/* bank-grade security: one brand colour + 3D shield (2026-12-01) */
+.vb-wide{background:#0047bb!important;border:0!important;padding:28px 40px}
+.vb-wide::after{display:none}
+.vb-wide-copy p{color:rgba(255,255,255,.86)}
+.vb-wide-art{position:relative;z-index:1;margin-left:auto;flex:none;width:auto;height:124px;margin-right:12px}
+@media (max-width:900px){.vb-wide-art{margin-left:0;margin-top:14px;height:120px}}
 </style>
 
   <!-- Structured data -->
@@ -605,7 +611,7 @@
           <h3>Bank-grade security</h3>
           <p>Your documents are encrypted end-to-end and reviewed by our fully-regulated compliance team, with 24/7 support if you ever need a hand.</p>
         </div>
-        <span class="vb-wide-glyph" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
+        <img class="vb-wide-art" src="assets/img/security-shield-3d.webp" alt="" aria-hidden="true" width="350" height="440" loading="lazy" decoding="async">
       </article>
     </div>
   </div>
