@@ -6385,3 +6385,10 @@ h3.fx-more-desc{font-weight:400;letter-spacing:normal;line-height:1.5}
 body:has(.nav-item.has-mega:hover)::after,body:has(.nav-item.has-mega:focus-within)::after,body:has(.nav-item.has-mega.is-open)::before,body:has(.nav-item.has-drop:hover)::before{opacity:0!important;visibility:hidden!important}
 /* mega menu headings white (2026-12-01) */
 .mega-head,.fly-title,.fly-title-link:not(:hover){color:#fff!important}
+/* mega menu glitch fix (2026-12-01): with a see-through glass panel, the closing panel's .3s fade-out overlapped the
+   opening one (two panels + text visible at once). Panels now close instantly and only fade in; the header bar takes
+   the same glass while a menu is open so bar and panel read as one surface. */
+.mega,.mega--center{transition:none!important}
+.nav-item.has-mega:hover .mega,.nav-item.has-mega:focus-within .mega,.nav-item.has-mega.is-open .mega{transition:opacity .2s ease!important}
+.site-header:has(.nav-item.has-mega:hover)::before,.site-header:has(.nav-item.has-mega:focus-within)::before,.site-header:has(.nav-item.has-mega.is-open)::before{background:rgba(0,0,0,.5)!important;-webkit-backdrop-filter:blur(80px)!important;backdrop-filter:blur(80px)!important}
+.site-header:has(.nav-item.has-mega:hover),.site-header:has(.nav-item.has-mega.is-open){border-bottom-color:transparent!important}
