@@ -6939,3 +6939,36 @@
     if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
   });
 })();
+
+/* mega menu over embedded widgets (2026-12-01): Chrome's backdrop-filter does not blur cross-origin iframes
+   (TradingView), so their content showed through the glass menu with hard edges. While a menu is open, the part
+   of each iframe under the panel is clipped away; it is restored as soon as the menu closes. */
+(function () {
+  var header = document.querySelector('.site-header');
+  if (!header || !window.requestAnimationFrame) return;
+  var raf = 0, clipped = [];
+  function openPanel() {
+    return document.querySelector('.nav-item.has-mega:hover .mega, .nav-item.has-mega.is-open .mega, .nav-item.has-mega:focus-within .mega');
+  }
+  function reset() { clipped.forEach(function (f) { f.style.clipPath = ''; }); clipped = []; }
+  function tick() {
+    raf = 0;
+    var m = openPanel();
+    if (!m || getComputedStyle(m).visibility === 'hidden') { reset(); return; }
+    var pb = m.getBoundingClientRect().bottom, now = [];
+    document.querySelectorAll('iframe').forEach(function (f) {
+      var r = f.getBoundingClientRect(), cut = pb - r.top;
+      if (cut > 0 && r.bottom > 0) {
+        f.style.clipPath = cut >= r.height ? 'inset(0 0 100% 0)' : 'inset(' + Math.ceil(cut) + 'px 0 0 0)';
+        now.push(f);
+      }
+    });
+    clipped.forEach(function (f) { if (now.indexOf(f) < 0) f.style.clipPath = ''; });
+    clipped = now;
+    raf = requestAnimationFrame(tick);
+  }
+  function start() { if (!raf) raf = requestAnimationFrame(tick); }
+  header.addEventListener('mouseover', start);
+  header.addEventListener('focusin', start);
+  header.addEventListener('click', start);
+})();
