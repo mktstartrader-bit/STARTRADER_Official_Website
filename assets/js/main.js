@@ -6940,35 +6940,36 @@
   });
 })();
 
-/* mega menu over embedded widgets (2026-12-01): Chrome's backdrop-filter does not blur cross-origin iframes
-   (TradingView), so their content showed through the glass menu with hard edges. While a menu is open, the part
-   of each iframe under the panel is clipped away; it is restored as soon as the menu closes. */
+/* glass header + mega menu over embedded widgets (2026-12-01): Chrome's backdrop-filter does not blur cross-origin
+   iframes (TradingView), so they showed through the glass sharp. The part of each iframe under the header bar - or under
+   the open mega panel - is clipped away; it shows again as soon as it leaves that area. */
 (function () {
   var header = document.querySelector('.site-header');
   if (!header || !window.requestAnimationFrame) return;
   var raf = 0, clipped = [];
   function openPanel() {
-    return document.querySelector('.nav-item.has-mega:hover .mega, .nav-item.has-mega.is-open .mega, .nav-item.has-mega:focus-within .mega');
+    var m = document.querySelector('.nav-item.has-mega:hover .mega, .nav-item.has-mega.is-open .mega, .nav-item.has-mega:focus-within .mega');
+    return m && getComputedStyle(m).visibility !== 'hidden' ? m : null;
   }
-  function reset() { clipped.forEach(function (f) { f.style.clipPath = ''; }); clipped = []; }
   function tick() {
     raf = 0;
-    var m = openPanel();
-    if (!m || getComputedStyle(m).visibility === 'hidden') { reset(); return; }
-    var pb = m.getBoundingClientRect().bottom, now = [];
-    document.querySelectorAll('iframe').forEach(function (f) {
-      var r = f.getBoundingClientRect(), cut = pb - r.top;
-      if (cut > 0 && r.bottom > 0) {
+    var m = openPanel(), hb = header.getBoundingClientRect();
+    var edge = m ? m.getBoundingClientRect().bottom : (hb.bottom > 0 && getComputedStyle(header).visibility !== 'hidden' ? hb.bottom : 0);
+    var now = [];
+    if (edge > 0) document.querySelectorAll('iframe').forEach(function (f) {
+      var r = f.getBoundingClientRect(), cut = edge - r.top;
+      if (cut > 0 && r.bottom > 0 && r.height > 0) {
         f.style.clipPath = cut >= r.height ? 'inset(0 0 100% 0)' : 'inset(' + Math.ceil(cut) + 'px 0 0 0)';
         now.push(f);
       }
     });
     clipped.forEach(function (f) { if (now.indexOf(f) < 0) f.style.clipPath = ''; });
     clipped = now;
-    raf = requestAnimationFrame(tick);
+    if (m) raf = requestAnimationFrame(tick);
   }
   function start() { if (!raf) raf = requestAnimationFrame(tick); }
-  header.addEventListener('mouseover', start);
-  header.addEventListener('focusin', start);
-  header.addEventListener('click', start);
+  ['mouseover', 'focusin', 'click'].forEach(function (e) { header.addEventListener(e, start); });
+  window.addEventListener('scroll', start, { passive: true });
+  window.addEventListener('resize', start);
+  setTimeout(start, 1500);
 })();
