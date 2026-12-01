@@ -6409,3 +6409,8 @@ html.mega-open main *,html.mega-open main{-webkit-backdrop-filter:none!important
 /* flyout + sub-list arrows in #DFC5AE (2026-12-01) */
 .mega-subitems a::before,.fly-group a::before,.fly-group a:hover::before,.fly-group a:not(:first-child)::before,.fly-group h5+a::before,.fly-group .fly-head+a::before{color:#DFC5AE!important}
 .fly-group .mega-badge{margin-left:8px}
+/* header + open mega menu as ONE glass surface (2026-12-01): two separate backdrop layers each blurred a different
+   slice of the page, leaving a tone step at the join. While a menu is open the header's glass is stretched down over
+   the panel (--mega-ext, set by main.js) and the panel itself is transparent. */
+html.mega-open .site-header::before{bottom:calc(-1 * var(--mega-ext,0px))!important;border-radius:0 0 15px 15px}
+html.mega-open .mega,html.mega-open .mega--center{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}

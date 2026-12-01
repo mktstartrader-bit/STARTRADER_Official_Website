@@ -6955,6 +6955,7 @@
     raf = 0;
     var m = openPanel(), hb = header.getBoundingClientRect();
     document.documentElement.classList.toggle('mega-open', !!m);
+    if (m) header.style.setProperty('--mega-ext', Math.max(0, Math.round(m.getBoundingClientRect().bottom - hb.bottom)) + 'px');
     var edge = m ? m.getBoundingClientRect().bottom : (hb.bottom > 0 && getComputedStyle(header).visibility !== 'hidden' ? hb.bottom : 0);
     var now = [];
     if (edge > 0) document.querySelectorAll('iframe').forEach(function (f) {
