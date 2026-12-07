@@ -214,6 +214,14 @@
   <link rel="preload" href="../assets/img/uae-cricket-hero-banner-v3-stack.webp" as="image" type="image/webp" media="(max-width:980px)" fetchpriority="high" />
 
 <style>/* hero headline: exactly 3 lines, scaled to the copy column (2026-12-07) */.ck-hero-copy{container-type:inline-size}#pg-hero-title{font-size:min(70px,11.2cqi)}#pg-hero-title span{white-space:nowrap}</style>
+<style>/* uniform hero banner size on every banner page (2026-12-07) */
+@media (min-width:981px){
+section.hero-uni{min-height:780px!important;height:780px!important;box-sizing:border-box!important}
+section.hero-uni > picture > img{position:absolute!important;top:var(--nav-h,70px)!important;right:0!important;left:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;height:calc(100% - var(--nav-h,70px))!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important;transform:none!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important}
+}
+@media (min-width:981px) and (max-width:1279px){section.hero-uni > picture > img{right:-12vw!important}}
+@media (max-width:980px){section.hero-uni > picture > img{width:100%!important;height:auto!important;aspect-ratio:1/1!important}}
+</style>
 </head>
 <body class="ckt">
 
@@ -517,9 +525,9 @@
 <main id="main">
 
 <!-- ============ BANNER ============ -->
-<section class="ck-hero ck-hero--ac hb26" aria-labelledby="pg-hero-title">
+<section class="ck-hero ck-hero--ac hb26 hero-uni" aria-labelledby="pg-hero-title">
   <picture class="hb26-art">
-    <source media="(max-width:980px)" srcset="../assets/img/uae-cricket-hero-banner-v3-stack.webp" width="1000" height="1211">
+    <source media="(max-width:980px)" srcset="../assets/img/uae-cricket-hero-banner-v3-stack.webp" width="1000" height="1000">
     <img src="../assets/img/uae-cricket-hero-banner-v3.webp" alt="A titanium cricket helmet and bat on a fluted pedestal with a royal-blue glass ball" width="1920" height="1080" fetchpriority="high" decoding="async">
   </picture>
   <span class="ck-hero-bg" data-ck-bg aria-hidden="true"></span>

@@ -116,6 +116,14 @@
 /* stacked hero art (<=980px): the phone art is a subject-tight crop made from the portrait render, shown whole at its own ratio on the CSS ground — no fixed-height window, nothing cut (IT QA batch 3, 2026-10-28) */
 @media (max-width:980px){.pt-hero > picture{height:auto!important;overflow:visible!important;margin:0 auto!important;width:min(100%,640px)!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 90%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 90%,transparent 100%)!important}.pt-hero > picture img{margin:0!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}}
 </style>
+<style>/* uniform hero banner size on every banner page (2026-12-07) */
+@media (min-width:981px){
+section.hero-uni{min-height:780px!important;height:780px!important;box-sizing:border-box!important}
+section.hero-uni > picture > img{position:absolute!important;top:var(--nav-h,70px)!important;right:0!important;left:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;height:calc(100% - var(--nav-h,70px))!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important;transform:none!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important}
+}
+@media (min-width:981px) and (max-width:1279px){section.hero-uni > picture > img{right:-12vw!important}}
+@media (max-width:980px){section.hero-uni > picture > img{width:100%!important;height:auto!important;aspect-ratio:1/1!important}}
+</style>
 </head>
 <body>
 
@@ -423,9 +431,9 @@
 <main id="main">
 
 <!-- ============ BANNER ============ -->
-<section class="pt-hero" aria-labelledby="in-title">
+<section class="pt-hero hero-uni" aria-labelledby="in-title">
   <picture>
-    <source media="(max-width:980px)" srcset="assets/img/institutional-hero-banner-v3-stack.webp" width="1000" height="975">
+    <source media="(max-width:980px)" srcset="assets/img/institutional-hero-banner-v3-stack.webp" width="1000" height="1000">
     <img class="ptn-hero-banner" src="assets/img/institutional-hero-banner-v3.webp" alt="A brushed titanium briefcase with a royal-blue glass handle on a metal plinth" width="1920" height="1080" fetchpriority="high" decoding="async">
   </picture>
   <span class="gl-orb o1" aria-hidden="true"></span>

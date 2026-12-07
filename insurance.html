@@ -124,6 +124,14 @@
   }
   </script>
 
+<style>/* uniform hero banner size on every banner page (2026-12-07) */
+@media (min-width:981px){
+section.hero-uni{min-height:780px!important;height:780px!important;box-sizing:border-box!important}
+section.hero-uni > picture > img{position:absolute!important;top:var(--nav-h,70px)!important;right:0!important;left:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;height:calc(100% - var(--nav-h,70px))!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important;transform:none!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important}
+}
+@media (min-width:981px) and (max-width:1279px){section.hero-uni > picture > img{right:-12vw!important}}
+@media (max-width:980px){section.hero-uni > picture > img{width:100%!important;height:auto!important;aspect-ratio:1/1!important}}
+</style>
 </head>
 <body>
 
@@ -432,9 +440,9 @@
 <main id="main">
 
 <!-- ============ BANNER ============ -->
-<section class="pt-hero" aria-labelledby="in-title">
+<section class="pt-hero hero-uni" aria-labelledby="in-title">
   <picture>
-    <source media="(max-width:980px)" srcset="assets/img/insurance-hero-banner-v3-stack.webp" width="1000" height="1225">
+    <source media="(max-width:980px)" srcset="assets/img/insurance-hero-banner-v3-stack.webp" width="1000" height="1000">
     <img class="ptn-hero-banner" src="assets/img/insurance-hero-banner-v3.webp" alt="A titanium shield with a royal-blue glass inner shield on a fluted pedestal" width="1920" height="1080" fetchpriority="high" decoding="async">
   </picture>
   <span class="gl-orb o1" aria-hidden="true"></span>
