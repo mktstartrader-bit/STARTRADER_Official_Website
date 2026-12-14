@@ -22,6 +22,8 @@
   var finePointer = window.matchMedia('(pointer: fine)').matches;
 
   if (hasGSAP && hasST) gsap.registerPlugin(ScrollTrigger);
+  // address-bar show/hide on phones is not a real resize: don't recalculate triggers for it
+  if (hasST) ScrollTrigger.config({ ignoreMobileResize: true });
 
   /* ---------------- Lenis smooth scroll ---------------- */
   var lenis = null;
@@ -237,8 +239,15 @@
     var header = document.getElementById('siteHeader');
     var toTop = document.getElementById('toTop');
     var topbar = document.querySelector('.topbar');
+    // phones fire 'resize' every time the address bar slides in/out while
+    // scrolling; a full ScrollTrigger.refresh() mid-scroll made the page jump.
+    // Only re-measure when the topbar height really changed (2026-12-14).
+    var topbarH = -1;
     function setTopbarH() {
-      if (topbar) document.documentElement.style.setProperty('--topbar-h', topbar.offsetHeight + 'px');
+      var h = topbar ? topbar.offsetHeight : 0;
+      if (h === topbarH) return;
+      topbarH = h;
+      if (topbar) document.documentElement.style.setProperty('--topbar-h', h + 'px');
       if (hasST) ScrollTrigger.refresh();
     }
     setTopbarH();

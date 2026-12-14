@@ -778,6 +778,23 @@
     }
   }
   </script>
+<style>
+/* scroll performance pass (2026-12-14): live backdrop blur repaints on every scroll frame. Cards that sit on a static or solid background keep the same look with an opaque glass fill instead. */
+/* Tools: frosted blur stays on desktop; the liquid-glass SVG refraction (redrawn every scroll frame) is gone. Phones get a denser glass fill instead of a live blur (below). */
+html .tools .tcard{contain:paint}
+html .tools .tc-go{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.16)}
+/* Trader cards already have a solid fill, so their blur is never seen */
+html .trusted .country-card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* phones / tablets: no live blur on in-page cards over flat section backgrounds; fixed bars keep a light blur */
+@media (hover:none),(max-width:980px){
+  html .tools .tcard,html .tools .tcard:hover,html .tools .tn-btn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html .tools .tcard,html .tools .tcard:hover{background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 28%,rgba(255,255,255,0) 52%),linear-gradient(0deg,rgba(0,71,187,.26) 0%,rgba(0,71,187,.08) 36%,rgba(0,71,187,0) 62%),rgba(14,18,28,.78)!important}
+  html .mkx-tabs,html .mkb-feat,html .mkb-card,html .plat-card,html .link-ur,html .award-card,html .partner-tags{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html .mkb-feat,html .mkb-card,html .award-card{background-color:rgba(255,255,255,.62)!important}
+  html .mkx-tabs{background-color:rgba(255,255,255,.8)!important}
+  html .cookie{-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;background-color:rgba(0,0,0,.62)!important}
+}
+</style>
 </head>
 <body>
 
@@ -857,9 +874,9 @@
       </a>
       <span class="hp-divider" aria-hidden="true"></span>
       <span class="header-partners">
-        <img class="hp-logo hp-nba" src="assets/img/nav-nba.svg" alt="NBA" width="156" height="92" loading="lazy">
+        <a class="hp-link" href="sponsorship/nba.html" aria-label="Official Partner of the NBA"><img class="hp-logo hp-nba" src="assets/img/nav-nba.svg" alt="NBA" width="156" height="92" loading="lazy"></a>
         <a class="hp-link" href="sponsorship/eiev.html" aria-label="Official Sponsor of the EIEV Pulse"><img class="hp-logo hp-eiev" src="assets/img/eiev-pulse-white.svg" alt="EIEV Pulse" width="431" height="287" style="height:26px;width:auto" loading="lazy"></a>
-        <img class="hp-logo hp-porsche" src="assets/img/nav-porsche.svg" alt="Porsche Carrera Cup Middle East" width="121" height="34" loading="lazy">
+        <a class="hp-link" href="sponsorship/pccme.html" aria-label="Official Partner of the PCCME"><img class="hp-logo hp-porsche" src="assets/img/nav-porsche.svg" alt="Porsche Carrera Cup Middle East" width="121" height="34" loading="lazy"></a>
       </span>
     </div>
 
@@ -1588,9 +1605,9 @@
     <div class="foot-bottom">
       <span class="foot-brand"><img class="foot-logo" src="assets/img/logo-startrader.svg" alt="STARTRADER" width="180" height="35"><span class="foot-tag">Built on trust. Driven by growth.</span></span>
       <div class="foot-partners">
-        <img class="fp-nba" src="assets/img/partner-nba.svg" alt="Official Partner of the NBA" height="30" width="45">
+        <a class="fp-link" href="sponsorship/nba.html" aria-label="Official Partner of the NBA"><img class="fp-nba" src="assets/img/partner-nba.svg" alt="Official Partner of the NBA" height="30" width="45"></a>
         <a class="fp-link" href="sponsorship/eiev.html" aria-label="Official Sponsor of the EIEV Pulse"><img class="fp-eiev" src="assets/img/eiev-pulse-white.svg" alt="Official Sponsor of the EIEV Pulse" width="431" height="287" style="height:36px;width:auto;display:block" loading="lazy" decoding="async"></a>
-        <img class="fp-porsche" loading="lazy" decoding="async" src="assets/img/partner-porsche.webp" alt="Official Partner of Porsche Carrera Cup Middle East" height="26" width="165">
+        <a class="fp-link" href="sponsorship/pccme.html" aria-label="Official Partner of the PCCME"><img class="fp-porsche" loading="lazy" decoding="async" src="assets/img/partner-porsche.webp" alt="Official Partner of Porsche Carrera Cup Middle East" height="26" width="165"></a>
       </div>
     </div>
 
@@ -1723,7 +1740,7 @@
 <script src="assets/js/vendor/lenis.min.js" defer></script>
 <script src="assets/js/vendor/swiper-bundle.min.js" defer></script>
 <script src="assets/js/vendor/aos.min.js" defer></script>
-<script src="assets/js/main.min.js?v=pb40" defer></script>
+<script src="assets/js/main.min.js?v=pb41" defer></script>
 <script>
 /* tools section: rows reveal on scroll (2026-11-30) */
 (function(){var sec=document.getElementById('tools');if(!sec)return;
@@ -1742,14 +1759,6 @@ function upd(){p.disabled=r.scrollLeft<=4;n.disabled=r.scrollLeft+r.clientWidth>
 p.addEventListener('click',function(){r.scrollBy({left:-step(),behavior:'smooth'});});
 n.addEventListener('click',function(){r.scrollBy({left:step(),behavior:'smooth'});});
 r.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();
-</script>
-<script>
-/* tools cards: liquid glass (assets/js/vendor/liquid-glass.js) loaded when the section nears the viewport; Chromium refracts the arcs at the rim, Safari/Firefox keep the frosted blur */
-(function(){var sec=document.getElementById('tools');if(!sec||!('IntersectionObserver' in window))return;
-if(window.matchMedia&&window.matchMedia('(prefers-reduced-transparency: reduce)').matches)return;
-function apply(){sec.querySelectorAll('.tcard').forEach(function(c){window.liquidGlass(c,{scale:-90,chroma:5,border:.07,mapBlur:12,blur:10,saturate:1.6,radius:28,fallbackBlur:16})})}
-var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();
-if(window.liquidGlass)return apply();var s=document.createElement('script');s.src='assets/js/vendor/liquid-glass.js';s.async=true;s.onload=apply;document.head.appendChild(s)},{rootMargin:'400px'});io.observe(sec)})();
 </script>
 </body>
 </html>
