@@ -32,8 +32,8 @@
 
   <!-- Fonts (self-hosted) -->
   <link rel="preload" href="assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/img/ed-hero-banner-v1.webp" as="image" type="image/webp" media="(min-width:981px)" fetchpriority="high" />
-  <link rel="preload" href="assets/img/ed-hero-banner-portrait-v1.webp" as="image" type="image/webp" media="(max-width:980px)" fetchpriority="high" />
+  <link rel="preload" href="assets/img/ed-hero-banner-v2.webp" as="image" type="image/webp" media="(min-width:981px)" fetchpriority="high" />
+  <link rel="preload" href="assets/img/ed-hero-banner-v2-stack.webp" as="image" type="image/webp" media="(max-width:980px)" fetchpriority="high" />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="assets/css/aos.min.css" />
   <link rel="stylesheet" href="assets/css/styles.min.css?v=pb67" />
@@ -311,6 +311,14 @@
   </script>
 
 
+<style>/* uniform hero banner size on every banner page (2026-12-07) */
+@media (min-width:981px){
+section.hero-uni{min-height:780px!important;height:780px!important;box-sizing:border-box!important}
+section.hero-uni > picture > img{position:absolute!important;top:var(--nav-h,70px)!important;right:0!important;left:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;height:calc(100% - var(--nav-h,70px))!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important;transform:none!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important}
+}
+@media (min-width:981px) and (max-width:1279px){section.hero-uni > picture > img{right:-12vw!important}}
+@media (max-width:980px){section.hero-uni > picture > img{width:100%!important;height:auto!important;aspect-ratio:1/1!important}}
+</style>
 </head>
 
 <body>
@@ -620,10 +628,10 @@
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="kc-hero" aria-labelledby="kc-hero-title">
+<section class="kc-hero hero-uni" aria-labelledby="kc-hero-title">
   <picture>
-    <source media="(max-width:980px)" srcset="assets/img/ed-hero-banner-portrait-v1-stack.webp" width="1200" height="795">
-    <img class="kc-hero-banner" src="assets/img/ed-hero-banner-v1.webp" alt="Three hardcover books stacked as steps, their metal spines engraved Basics, Intermediate and Advanced, each spine debossed with the STARTRADER star" width="2560" height="1432" fetchpriority="high" decoding="async">
+    <source media="(max-width:980px)" srcset="assets/img/ed-hero-banner-v2-stack.webp" width="1000" height="1000">
+    <img class="kc-hero-banner" src="assets/img/ed-hero-banner-v2.webp" alt="Blue glass books labelled Basics, Intermediate and Advanced standing in a row" width="1920" height="1080" fetchpriority="high" decoding="async">
   </picture>
   <span class="kc-hero-aura a1" aria-hidden="true"></span>
   <span class="kc-hero-aura a2" aria-hidden="true"></span>

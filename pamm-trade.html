@@ -33,8 +33,8 @@
   <link rel="preload" as="image" fetchpriority="high" href="assets/img/platform-hero.webp" />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="assets/css/aos.min.css" />
-  <link rel="preload" href="assets/img/pamm-trade-hero-banner-v1.webp" as="image" type="image/webp" media="(min-width:981px)" fetchpriority="high" />
-  <link rel="preload" href="assets/img/pamm-trade-hero-banner-portrait-v1.webp" as="image" type="image/webp" media="(max-width:980px)" fetchpriority="high" />
+  <link rel="preload" href="assets/img/pamm-trade-hero-banner-v2.webp" as="image" type="image/webp" media="(min-width:981px)" fetchpriority="high" />
+  <link rel="preload" href="assets/img/pamm-trade-hero-banner-v2-stack.webp" as="image" type="image/webp" media="(max-width:980px)" fetchpriority="high" />
   <link rel="stylesheet" href="assets/css/styles.min.css?v=pb67" />
   <!-- Page-specific styles (extracted from the shared stylesheet) -->
   <style>
@@ -199,6 +199,14 @@
   }
   </script>
 
+<style>/* uniform hero banner size on every banner page (2026-12-07) */
+@media (min-width:981px){
+section.hero-uni{min-height:780px!important;height:780px!important;box-sizing:border-box!important}
+section.hero-uni > picture > img{position:absolute!important;top:var(--nav-h,70px)!important;right:0!important;left:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;height:calc(100% - var(--nav-h,70px))!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important;transform:none!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important}
+}
+@media (min-width:981px) and (max-width:1279px){section.hero-uni > picture > img{right:-12vw!important}}
+@media (max-width:980px){section.hero-uni > picture > img{width:100%!important;height:auto!important;aspect-ratio:1/1!important}}
+</style>
 </head>
 <body>
 
@@ -507,10 +515,10 @@
 <main id="main">
 
 <!-- ============ BANNER ============ -->
-<section class="pf-hero" aria-labelledby="pf-hero-title">
+<section class="pf-hero hero-uni" aria-labelledby="pf-hero-title">
   <picture>
-    <source media="(max-width:980px)" srcset="assets/img/pamm-trade-hero-banner-portrait-v1-stack.webp" width="1200" height="982">
-    <img class="plf-hero-banner" src="assets/img/pamm-trade-hero-banner-v1.webp" alt="Three titanium cubes sending beams of blue light into one titanium slab engraved with a rising performance line and a fee badge" width="2560" height="1434" fetchpriority="high" decoding="async">
+    <source media="(max-width:980px)" srcset="assets/img/pamm-trade-hero-banner-v2-stack.webp" width="1000" height="1000">
+    <img class="plf-hero-banner" src="assets/img/pamm-trade-hero-banner-v2.webp" alt="A titanium chain link and a blue glass link on fluted titanium pedestals" width="1920" height="1080" fetchpriority="high" decoding="async">
   </picture>
   <div class="pf-hero-bg" aria-hidden="true"></div>
   <div class="container pf-hero-in">

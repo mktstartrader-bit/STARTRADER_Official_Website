@@ -32,8 +32,8 @@
 
   <!-- Fonts (self-hosted) -->
   <link rel="preload" href="assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/img/cm-hero-banner-v5.webp" as="image" type="image/webp" media="(min-width:981px)" fetchpriority="high" />
-  <link rel="preload" href="assets/img/cm-hero-banner-portrait-v5.webp" as="image" type="image/webp" media="(max-width:980px)" fetchpriority="high" />
+  <link rel="preload" href="assets/img/cm-hero-banner-v6.webp" as="image" type="image/webp" media="(min-width:981px)" fetchpriority="high" />
+  <link rel="preload" href="assets/img/cm-hero-banner-v6-stack.webp" as="image" type="image/webp" media="(max-width:980px)" fetchpriority="high" />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="assets/css/aos.min.css" />
   <link rel="stylesheet" href="assets/css/styles.min.css?v=pb67" />
@@ -171,6 +171,14 @@
     ]
   }
   </script>
+<style>/* uniform hero banner size on every banner page (2026-12-07) */
+@media (min-width:981px){
+section.hero-uni{min-height:780px!important;height:780px!important;box-sizing:border-box!important}
+section.hero-uni > picture > img{position:absolute!important;top:var(--nav-h,70px)!important;right:0!important;left:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;height:calc(100% - var(--nav-h,70px))!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important;transform:none!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important}
+}
+@media (min-width:981px) and (max-width:1279px){section.hero-uni > picture > img{right:-12vw!important}}
+@media (max-width:980px){section.hero-uni > picture > img{width:100%!important;height:auto!important;aspect-ratio:1/1!important}}
+</style>
 </head>
 <body>
 
@@ -475,10 +483,10 @@
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="acct-hero fx-hero cm-hero" aria-labelledby="cm-hero-title">
+<section class="acct-hero fx-hero cm-hero hero-uni" aria-labelledby="cm-hero-title">
   <picture>
-    <source media="(max-width:980px)" srcset="assets/img/cm-hero-banner-portrait-v5-stack.webp" width="1200" height="1025">
-    <img class="fx-hero-banner" src="assets/img/cm-hero-banner-v5.webp" alt="Floating kilo bullion bars stamped 1 KILO GOLD 999.9, each carrying a STARTRADER star hallmark, lit in warm amber" width="2560" height="1432" fetchpriority="high" decoding="async">
+    <source media="(max-width:980px)" srcset="assets/img/cm-hero-banner-v6-stack.webp" width="1000" height="1000">
+    <img class="fx-hero-banner" src="assets/img/cm-hero-banner-v6.webp" alt="A gold bar, a blue glass oil drop and an ear of wheat on a glass plinth atop a fluted titanium pedestal" width="1920" height="1080" fetchpriority="high" decoding="async">
   </picture>
   <div class="acct-hero-bg" aria-hidden="true"></div>
   <div class="container fx-hero-copy-wrap">

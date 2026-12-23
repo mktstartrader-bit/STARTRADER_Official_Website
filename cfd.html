@@ -31,8 +31,8 @@
 
   <!-- Fonts (self-hosted) -->
   <link rel="preload" href="assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/img/cfd-hero-banner-v3.webp" as="image" type="image/webp" media="(min-width:981px)" fetchpriority="high" />
-  <link rel="preload" href="assets/img/cfd-hero-banner-portrait-v3.webp" as="image" type="image/webp" media="(max-width:980px)" fetchpriority="high" />
+  <link rel="preload" href="assets/img/cfd-hero-banner-v4.webp" as="image" type="image/webp" media="(min-width:981px)" fetchpriority="high" />
+  <link rel="preload" href="assets/img/cfd-hero-banner-v4-stack.webp" as="image" type="image/webp" media="(max-width:980px)" fetchpriority="high" />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="assets/css/aos.min.css" />
   <link rel="stylesheet" href="assets/css/styles.min.css?v=pb67" />
@@ -131,6 +131,15 @@
     ]
   }
   </script>
+<style>/* uniform hero banner size on every banner page (2026-12-07) */
+@media (min-width:981px){
+section.hero-uni{min-height:780px!important;height:780px!important;box-sizing:border-box!important}
+section.hero-uni > picture > img{position:absolute!important;top:var(--nav-h,70px)!important;right:0!important;left:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;height:calc(100% - var(--nav-h,70px))!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important;transform:none!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important}
+}
+@media (min-width:981px) and (max-width:1279px){section.hero-uni > picture > img{right:-12vw!important}}
+@media (max-width:980px){section.hero-uni > picture > img{width:100%!important;height:auto!important;aspect-ratio:1/1!important}}
+</style>
+<style>@media (min-width:981px){section.hero-uni > picture.hx-art{position:static!important;width:auto!important}}</style>
 </head>
 <body>
 
@@ -434,7 +443,7 @@
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="acct-hero fx-hero hx-hero" aria-labelledby="pd-hero-title">
+<section class="acct-hero fx-hero hx-hero hero-uni" aria-labelledby="pd-hero-title">
   <div class="container fx-hero-copy-wrap">
     <div class="fx-hero-copy">
       <span class="eyebrow eyebrow-blue" data-aos="fade-up">CFDs</span>
@@ -446,8 +455,8 @@
     </div>
   </div>
   <picture class="hx-art">
-    <source media="(max-width:980px)" srcset="assets/img/cfd-hero-glass-m.webp?v=5" width="1100" height="615">
-    <img src="assets/img/cfd-hero-glass.webp?v=5" alt="Three glass coins engraved with a currency symbol, gold bars and a rising candlestick chart, resting on a ribbed metal pedestal" width="2000" height="1118" fetchpriority="high" decoding="async">
+    <source media="(max-width:980px)" srcset="assets/img/cfd-hero-banner-v4-stack.webp" width="1000" height="1000">
+    <img src="assets/img/cfd-hero-banner-v4.webp" alt="A titanium up arrow and a blue glass down arrow on a glass-topped titanium tile" width="1920" height="1080" fetchpriority="high" decoding="async">
   </picture>
 </section>
 
