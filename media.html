@@ -34,8 +34,8 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
   <link rel="stylesheet" href="assets/css/aos.min.css" />
-  <link rel="preload" as="image" type="image/webp" media="(min-width:981px)" fetchpriority="high" imagesrcset="assets/img/media-hero-banner-v2-1920.webp 1920w, assets/img/media-hero-banner-v2.webp 2560w" imagesizes="100vw" />
-  <link rel="preload" href="assets/img/media-hero-banner-portrait-v2.webp" as="image" type="image/webp" media="(max-width:980px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" media="(min-width:981px)" fetchpriority="high" href="assets/img/media-hero-banner-v3.webp" />
+  <link rel="preload" href="assets/img/media-hero-banner-v3-stack.webp" as="image" type="image/webp" media="(max-width:980px)" fetchpriority="high" />
   <link rel="stylesheet" href="assets/css/styles.min.css?v=pb67" />
   <!-- Page-specific styles (extracted from the shared stylesheet) -->
   <style>
@@ -294,6 +294,14 @@ a.mc-clip-media{display:block;cursor:pointer}
 }
   </script>
 
+<style>/* uniform hero banner size on every banner page (2026-12-07) */
+@media (min-width:981px){
+section.hero-uni{min-height:780px!important;height:780px!important;box-sizing:border-box!important}
+section.hero-uni > picture > img{position:absolute!important;top:var(--nav-h,70px)!important;right:0!important;left:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;height:calc(100% - var(--nav-h,70px))!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important;transform:none!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important}
+}
+@media (min-width:981px) and (max-width:1279px){section.hero-uni > picture > img{right:-12vw!important}}
+@media (max-width:980px){section.hero-uni > picture > img{width:100%!important;height:auto!important;aspect-ratio:1/1!important}}
+</style>
 </head>
 <body>
 
@@ -597,10 +605,10 @@ a.mc-clip-media{display:block;cursor:pointer}
 <main id="main">
 
 <!-- ============ BANNER ============ -->
-<section class="pf-hero" aria-labelledby="pg-hero-title">
+<section class="pf-hero hero-uni" aria-labelledby="pg-hero-title">
   <picture>
-    <source media="(max-width:980px)" srcset="assets/img/media-hero-banner-portrait-v2-stack.webp" width="1200" height="950">
-    <img class="md-hero-banner" src="assets/img/media-hero-banner-v2-1920.webp" srcset="assets/img/media-hero-banner-v2-1920.webp 1920w, assets/img/media-hero-banner-v2.webp 2560w" sizes="100vw" alt="A titanium studio microphone on a black plinth in front of three frosted glass press sheets" width="2560" height="1440" fetchpriority="high" decoding="async">
+    <source media="(max-width:980px)" srcset="assets/img/media-hero-banner-v3-stack.webp" width="1000" height="1000">
+    <img class="md-hero-banner" src="assets/img/media-hero-banner-v3.webp" alt="A cinema camera and a studio microphone on a blue glass plate" width="1920" height="1080" fetchpriority="high" decoding="async">
   </picture>
   <div class="pf-hero-bg" aria-hidden="true"></div>
   <div class="container pf-hero-in">

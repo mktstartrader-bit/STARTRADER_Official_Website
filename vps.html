@@ -33,8 +33,8 @@
   <!-- Fonts (self-hosted) -->
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="assets/css/aos.min.css" />
-  <link rel="preload" href="assets/img/vps-hero-banner-v1.webp" as="image" type="image/webp" media="(min-width:981px)" fetchpriority="high" />
-  <link rel="preload" href="assets/img/vps-hero-banner-portrait-v1.webp" as="image" type="image/webp" media="(max-width:980px)" fetchpriority="high" />
+  <link rel="preload" href="assets/img/vps-hero-banner-v2.webp" as="image" type="image/webp" media="(min-width:981px)" fetchpriority="high" />
+  <link rel="preload" href="assets/img/vps-hero-banner-v2-stack.webp" as="image" type="image/webp" media="(max-width:980px)" fetchpriority="high" />
   <link rel="stylesheet" href="assets/css/styles.min.css?v=pb67" />
   <!-- Page-specific styles (extracted from the shared stylesheet) -->
   <style>
@@ -226,6 +226,23 @@
   }
   </script>
 
+<style>/* uniform hero banner size on every banner page (2026-12-07) */
+@media (min-width:981px){
+section.hero-uni{min-height:780px!important;height:780px!important;box-sizing:border-box!important}
+section.hero-uni > picture > img{position:absolute!important;top:var(--nav-h,70px)!important;right:0!important;left:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;height:calc(100% - var(--nav-h,70px))!important;aspect-ratio:16/9!important;object-fit:cover!important;object-position:center!important;transform:none!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 16%)!important}
+}
+@media (min-width:981px) and (max-width:1279px){section.hero-uni > picture > img{right:-12vw!important}}
+@media (max-width:980px){section.hero-uni > picture > img{width:100%!important;height:auto!important;aspect-ratio:1/1!important}}
+</style>
+<style>/* Batch 3 banner is dark art: the hero takes the dark ground of the other banner pages (2026-12-25) */
+section.pm-hero.hero-uni{background:#03060E!important}
+section.pm-hero.hero-uni > picture img{mix-blend-mode:normal!important}
+section.pm-hero.hero-uni .pm-h1{color:#fff}
+section.pm-hero.hero-uni .pm-eyebrow{color:#6E9BFF}
+section.pm-hero.hero-uni .pm-sub,section.pm-hero.hero-uni .pm-lead{color:rgba(255,255,255,.78)}
+section.pm-hero.hero-uni .pm-hfine,section.pm-hero.hero-uni .pm-tc{color:rgba(255,255,255,.6)}
+section.pm-hero.hero-uni .pm-tc-link,section.pm-hero.hero-uni .pm-hfine a{color:rgba(255,255,255,.82)}
+</style>
 </head>
 <body class="prx light-top">
 
@@ -529,10 +546,10 @@
 <main id="main">
 
 <!-- ============ BANNER ============ -->
-<section class="pm-hero" aria-labelledby="vp-hero-title">
+<section class="pm-hero hero-uni" aria-labelledby="vp-hero-title">
   <picture>
-    <source media="(max-width:980px)" srcset="assets/img/vps-hero-banner-portrait-v1-stack.webp" width="1200" height="1227">
-    <img class="pm-hero-banner" src="assets/img/vps-hero-banner-v1.webp" alt="A brushed silver server tower with a frosted glass front and blue status lights behind a clear glass shield" width="2560" height="1434" fetchpriority="high" decoding="async">
+    <source media="(max-width:980px)" srcset="assets/img/vps-hero-banner-v2-stack.webp" width="1000" height="1000">
+    <img class="pm-hero-banner" src="assets/img/vps-hero-banner-v2.webp" alt="A blue glass server tower and a glass cloud on a fluted titanium pedestal" width="1920" height="1080" fetchpriority="high" decoding="async">
   </picture>
   <div class="container pm-hero-in">
     <div class="pm-hero-copy">
