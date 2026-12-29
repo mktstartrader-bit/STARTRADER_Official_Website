@@ -798,6 +798,13 @@ html .trusted .country-card{-webkit-backdrop-filter:none!important;backdrop-filt
 <style>/* homepage banner v9 (2026-12-24): the render carries its own light */
 .hero .hero-glow{display:none}
 </style>
+<style>/* homepage review 2026-12-29: one-line headings, 3 partner cards */
+@media (min-width:1100px){.one-line{white-space:nowrap}}
+@media (min-width:1081px){.htrade{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)!important}.htrade-title.one-line{font-size:clamp(30px,2.55vw,38px)}}
+@media (min-width:1081px) and (max-width:1099px){.htrade-title.one-line{white-space:normal}}
+.partner-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.partner-cards{grid-template-columns:1fr;max-width:640px;margin-inline:auto}}
+</style>
 </head>
 <body>
 
@@ -1216,7 +1223,7 @@ html .trusted .country-card{-webkit-backdrop-filter:none!important;backdrop-filt
   <div class="container">
     <div class="head center">
       <span class="eyebrow" data-aos="fade-up">MARKETS</span>
-      <h2 class="h2" id="markets-title" data-aos="fade-up">Explore 1,000+ instruments</h2>
+      <h2 class="h2" id="markets-title" data-aos="fade-up">Explore 1,000+ Instruments</h2>
     </div>
 
     <div class="mkx-tabs" data-aos="fade-up" role="tablist" aria-label="Market categories">
@@ -1241,7 +1248,7 @@ html .trusted .country-card{-webkit-backdrop-filter:none!important;backdrop-filt
   <div class="container">
     <div class="head center">
       <span class="eyebrow" data-aos="fade-up">PLATFORMS</span>
-      <h2 class="h2" id="platforms-title" data-aos="fade-up">Advanced Trading Platforms, Built for You</h2>
+      <h2 class="h2 one-line" id="platforms-title" data-aos="fade-up">Advanced Trading Platforms, Built for You</h2>
     </div>
 
     <div class="plat-grid">
@@ -1307,7 +1314,7 @@ html .trusted .country-card{-webkit-backdrop-filter:none!important;backdrop-filt
   <div class="container">
     <div class="head tools-head">
       <span class="eyebrow eyebrow-blue" data-aos="fade-up">TOOLS</span>
-      <h2 class="h2 h2-light" id="tools-title" data-aos="fade-up">Trade with more flexibility</h2>
+      <h2 class="h2 h2-light" id="tools-title" data-aos="fade-up">Trade with More Flexibility</h2>
     </div>
   </div>
   <div class="tools-rail" data-tools-rail tabindex="0" aria-label="Trading tools">
@@ -1356,7 +1363,7 @@ html .trusted .country-card{-webkit-backdrop-filter:none!important;backdrop-filt
   <div class="container">
     <div class="htrade">
       <div class="htrade-intro" data-aos="fade-up">
-        <h2 class="htrade-title" id="howto-title">Get started <br><span>in three simple steps</span></h2>
+        <h2 class="htrade-title one-line" id="howto-title">Get Started <span>in 3 Simple Steps</span></h2>
         <p class="htrade-sub">Register, fund, trade. The whole route takes minutes, and the same account carries every platform.</p>
         <a href="https://www.startrader.com/live-account/" class="btn btn-primary btn-lg htrade-btn magnetic">Open live account <span class="htrade-go"><svg><use href="#i-arrow-right"/></svg></span></a>
       </div>
@@ -1365,15 +1372,15 @@ html .trusted .country-card{-webkit-backdrop-filter:none!important;backdrop-filt
         <ol class="htrade-steps" data-htrade>
           <li class="htrade-step">
             <span class="htrade-num">01</span>
-            <div class="htrade-txt"><h3>Register and verify</h3><p>Sign up in minutes through a secure, fully regulated onboarding process.</p></div>
+            <div class="htrade-txt"><h3>Register and Verify</h3><p>Sign up in minutes through a secure, fully regulated onboarding process.</p></div>
           </li>
           <li class="htrade-step">
             <span class="htrade-num">02</span>
-            <div class="htrade-txt"><h3>Fund your account</h3><p>Complete KYC in under five minutes and deposit from as little as $50.</p></div>
+            <div class="htrade-txt"><h3>Fund Your Account</h3><p>Complete KYC in under five minutes and deposit from as little as $50.</p></div>
           </li>
           <li class="htrade-step">
             <span class="htrade-num">03</span>
-            <div class="htrade-txt"><h3>Trade now</h3><p>Reach 1,000+ instruments with institutional-grade execution behind every order.</p></div>
+            <div class="htrade-txt"><h3>Trade Now</h3><p>Reach 1,000+ instruments with institutional-grade execution behind every order.</p></div>
           </li>
         </ol>
       </div>
@@ -1392,7 +1399,7 @@ html .trusted .country-card{-webkit-backdrop-filter:none!important;backdrop-filt
     <ul class="trusted-stats trusted-stats--words">
       <li data-aos="fade-up"><span class="stat-num light">GLOBAL REACH</span><span class="stat-cap">Retail traders accessing markets through STARTRADER</span></li>
       <li data-aos="fade-up" data-aos-delay="100"><span class="stat-num light">MULTIPLE MARKETS</span><span class="stat-cap">Forex, commodities, indices, shares and more</span></li>
-      <li data-aos="fade-up" data-aos-delay="200"><span class="stat-num light">24/7 SUPPORT</span><span class="stat-cap">Multilingual assistance available around the clock</span></li>
+      <li data-aos="fade-up" data-aos-delay="200"><span class="stat-num light">24/7 SUPPORT</span><span class="stat-cap">Multilingual assistance<br>available around the clock</span></li>
     </ul>
   </div>
 
@@ -1454,6 +1461,9 @@ html .trusted .country-card{-webkit-backdrop-filter:none!important;backdrop-filt
 
     <div class="award-rail swiper st-marquee" data-marquee-speed="50">
       <div class="award-track swiper-wrapper" id="awardTrack">
+        <article class="award-card swiper-slide"><span class="laurel laurel-l"></span><span class="award-body"><span class="award-txt">BEST MOBILE TRADING<br>EXPERIENCE</span><span class="award-sum">MONEY EXPO MEXICO 2026</span></span><span class="laurel laurel-r"></span></article>
+        <article class="award-card swiper-slide"><span class="laurel laurel-l"></span><span class="award-body"><span class="award-txt">BEST FINTECH<br>FOREX BROKER</span><span class="award-sum">FOREX EXPO DUBAI 2026</span></span><span class="laurel laurel-r"></span></article>
+        <article class="award-card swiper-slide"><span class="laurel laurel-l"></span><span class="award-body"><span class="award-txt">BEST GOLD TRADING<br>BROKER ASIA 2026</span><span class="award-sum">WORLD BUSINESS OUTLOOK 2026</span></span><span class="laurel laurel-r"></span></article>
         <article class="award-card swiper-slide"><span class="laurel laurel-l"></span><span class="award-body"><span class="award-txt">AFFILIATE BRAND<br>OF THE YEAR</span><span class="award-sum">DUBAI AFFILIATE SUMMIT 2025</span></span><span class="laurel laurel-r"></span></article>
         <article class="award-card swiper-slide"><span class="laurel laurel-l"></span><span class="award-body"><span class="award-txt">MOST REPUTABLE<br>FOREX BROKER</span><span class="award-sum">FOREX EXPO DUBAI 2025</span></span><span class="laurel laurel-r"></span></article>
         <article class="award-card swiper-slide"><span class="laurel laurel-l"></span><span class="award-body"><span class="award-txt">BEST FOREX TRADE<br>EXECUTION</span><span class="award-sum">WIKI FINANCE EXPO CYPRUS 2025</span></span><span class="laurel laurel-r"></span></article>
@@ -1473,7 +1483,7 @@ html .trusted .country-card{-webkit-backdrop-filter:none!important;backdrop-filt
 
     <div class="head center media-head">
       <span class="eyebrow" data-aos="fade-up">AWARDS &amp; RECOGNITION</span>
-      <h2 class="h2" data-aos="fade-up">Highly praised by global media</h2>
+      <h2 class="h2" data-aos="fade-up">Highly Praised by Global Media</h2>
     </div>
     <ul class="media-logos">
       <li data-aos="fade-up"><span class="media-rate">4.0/5</span><span class="media-logo"><img src="assets/img/media-investing-c.svg" alt="Investing.com" loading="lazy" width="180" height="26"></span><span class="media-url">investing.com</span></li>
@@ -1489,7 +1499,7 @@ html .trusted .country-card{-webkit-backdrop-filter:none!important;backdrop-filt
   <div class="container">
     <div class="head center">
       <span class="eyebrow" data-aos="fade-up">STARACADEMY</span>
-      <h2 class="h2" id="academy-title" data-aos="fade-up">Learn the Basics of Trading With STARACADEMY</h2>
+      <h2 class="h2" id="academy-title" data-aos="fade-up">Learn the Basics of Trading with STARACADEMY</h2>
     </div>
 
     <div class="academy-grid">
@@ -1534,23 +1544,29 @@ html .trusted .country-card{-webkit-backdrop-filter:none!important;backdrop-filt
 <section class="section sponsors" id="sponsors" aria-labelledby="sponsors-title">
   <div class="container">
     <div class="head center">
-      <h2 class="h2" id="sponsors-title" data-aos="fade-up">Official partnerships</h2>
+      <h2 class="h2" id="sponsors-title" data-aos="fade-up">Official Partnerships</h2>
     </div>
     <div class="partner-cards">
       <a href="sponsorship/nba.html" class="partner-card partner-card--nba" style="--art-x:62%;--art-mx:92%" data-aos="fade-up">
         <img class="partner-art" src="assets/img/partner-nba-card-v4.webp" alt="A titanium basketball with royal-blue glass seams in flight, trailing blue light" width="1600" height="893" loading="lazy" decoding="async">
         <div class="partner-shade" aria-hidden="true"></div>
         <div class="partner-body">
-          <div class="partner-tags"><span>NBA</span><span>Official Partner</span></div>
           <h3>Official Partner <br>of the NBA</h3>
           <span class="partner-btn">NBA Partnership <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </div>
+      </a>
+      <a href="sponsorship/eiev.html" class="partner-card partner-card--eiev" style="--art-x:70%;--art-mx:78%" data-aos="fade-up" data-aos-delay="50">
+        <img class="partner-art" src="assets/img/partner-eiev-card-v1.webp" alt="A titanium Arabian horse with a royal-blue glass mane, trailing blue light" width="1600" height="893" loading="lazy" decoding="async">
+        <div class="partner-shade" aria-hidden="true"></div>
+        <div class="partner-body">
+          <h3>Official Sponsor <br>of the EIEV Pulse</h3>
+          <span class="partner-btn">EIEV Pulse Partnership <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
         </div>
       </a>
       <a href="sponsorship/pccme.html" class="partner-card partner-card--pccme" style="--art-x:88%;--art-mx:96%" data-aos="fade-up" data-aos-delay="100">
         <img class="partner-art" src="assets/img/partner-pccme-card-v4.webp" alt="A titanium racing helmet with a royal-blue glass visor and blue speed streaks" width="1600" height="893" loading="lazy" decoding="async">
         <div class="partner-shade" aria-hidden="true"></div>
         <div class="partner-body">
-          <div class="partner-tags"><span>PCCME</span><span>Official Partner</span></div>
           <h3>Official Partner <br>of the PCCME</h3>
           <span class="partner-btn">PCCME Partnership <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
         </div>
@@ -1683,7 +1699,7 @@ html .trusted .country-card{-webkit-backdrop-filter:none!important;backdrop-filt
     <button class="stpop-x" id="stPopupClose" aria-label="Close popup"><svg><use href="#i-close"/></svg></button>
     <img class="stpop-ico" src="assets/img/icon-shield-3d.webp" alt="3D shield emblem" width="236" height="290" loading="lazy" decoding="async">
     <span class="stpop-kicker">Limited-time offer</span>
-    <h2 id="stpop-title">Your first deposit, doubled down</h2>
+    <h2 id="stpop-title">Your First Deposit, Doubled Down</h2>
     <p>Open a live account today and claim bonus credit on your first deposit &mdash; placeholder copy for the campaign of the moment.</p>
     <a href="getting-started.html" class="btn btn-primary btn-lg">Claim the offer <svg class="ico"><use href="#i-arrow-right"/></svg></a>
     <p class="stpop-note">Terms and conditions apply. Trading CFDs carries a high level of risk.</p>
