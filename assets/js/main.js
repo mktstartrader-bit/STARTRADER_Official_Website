@@ -883,13 +883,41 @@
       var nextSel = el.getAttribute('data-marquee-next');
       if (prevSel && nextSel) opts.navigation = { prevEl: prevSel, nextEl: nextSel };
       var sw = new Swiper(el, opts);
+      // data-marquee-onview rails hold on their first slide until scrolled
+      // into view, so the newest items are the first thing a visitor sees
+      var held = false;
+      if (opts.autoplay && el.hasAttribute('data-marquee-onview') && 'IntersectionObserver' in window) {
+        held = true;
+        sw.autoplay.stop();
+        sw.slideToLoop(0, 0);
+        // line the first card up with the section's content edge, clear of
+        // the rail's edge fade, while it waits
+        var box = el.parentElement, cs = getComputedStyle(box);
+        var off = box.getBoundingClientRect().left + parseFloat(cs.paddingLeft) - el.getBoundingClientRect().left;
+        if (off > 0) { sw.params.slidesOffsetBefore = off; sw.update(); sw.slideToLoop(0, 0); }
+        var io = new IntersectionObserver(function (ents) {
+          if (!ents[0].isIntersecting) return;
+          io.disconnect();
+          setTimeout(function () {
+            held = false;
+            if (sw.destroyed) return;
+            if (sw.params.slidesOffsetBefore) {
+              // ease the offset away, then let the marquee run
+              sw.params.slidesOffsetBefore = 0; sw.update();
+              sw.slideToLoop(0, 600);
+              setTimeout(function () { if (!sw.destroyed) sw.autoplay.start(); }, 650);
+            } else sw.autoplay.start();
+          }, 1800);
+        }, { threshold: 0.6 });
+        io.observe(el);
+      }
       // continuous autoplay stalls for good after a drag or a click — the
       // interrupted linear transition never hands back to the autoplay
       // chain. Re-arm it whenever the hand leaves the rail.
       if (opts.autoplay) {
         var rekick = function () {
           setTimeout(function () {
-            if (sw.autoplay && !sw.destroyed) { sw.autoplay.stop(); sw.autoplay.start(); }
+            if (!held && sw.autoplay && !sw.destroyed) { sw.autoplay.stop(); sw.autoplay.start(); }
           }, 250);
         };
         sw.on('touchEnd', rekick);
