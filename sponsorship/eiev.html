@@ -136,7 +136,8 @@
 .ev-pres{background:linear-gradient(180deg,#f5f8fc,#eef3fa)}
 .ev-pres-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(30px,4vw,48px)}
 .ev-shot{aspect-ratio:auto;margin:0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid rgba(20,44,96,.08)}
-.ev-shot img,.ev-shot video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#0b0e16}
+.ev-shot img,.ev-shot video{position:static;display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transform:none;will-change:auto;background:#0b0e16}
+.ev-shot:hover{transform:none}
 .ev-shot figcaption{padding:14px 16px}
 .ev-shot figcaption b{display:block;font-size:14.5px;color:var(--ink)}
 .ev-shot figcaption span{display:block;margin-top:4px;font-size:12.5px;color:#6b778c}
@@ -641,6 +642,12 @@ var RACES = [
 ];
 var MEDIA = [
   /* example: {race:'2026-11-29', type:'img', src:'../assets/img/eiev-union-day-1.webp', caption:'STARTRADER at the Union Day Cup'} */
+  {race:'2026-11-29', type:'img', src:'../assets/img/eiev-union-day-1.webp', caption:'Season press conference with EIEV and partners'},
+  {race:'2026-11-29', type:'img', src:'../assets/img/eiev-union-day-2.webp', caption:'STARTRADER speaking at the press conference'},
+  {race:'2026-11-29', type:'img', src:'../assets/img/eiev-union-day-3.webp', caption:'The STARTRADER lounge'},
+  {race:'2026-11-29', type:'img', src:'../assets/img/eiev-union-day-4.webp', caption:'Welcoming guests to the STARTRADER lounge'},
+  {race:'2026-11-29', type:'img', src:'../assets/img/eiev-union-day-5.webp', caption:'Evening networking at the event'},
+  {race:'2026-11-29', type:'img', src:'../assets/img/eiev-union-day-6.webp', caption:'Arriving for race day'}
 ];
 (function () {
   var fmt = function (iso, o) { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'UTC' }, o)).format(new Date(iso + 'T00:00:00Z')); };
